@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f6f54">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<title>راغیر شجرہ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1f6f54;--gd:#14513c;--gl:#e6f2ec;--bg:#f3f5f2;--bd:#dde4de;--tx:#1d2a24;--mu:#6b7a72;--gold:#b8892b;--bad:#b3261e;--m:#3a7bd5;--f:#d5527f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:16px;line-height:1.7}
+a{color:inherit;text-decoration:none}
+h2{margin:.2em 0;font-size:1.35rem}h3{margin:.6em 0 .3em}
+small,.mu{color:var(--mu)}
+.top{display:none;position:sticky;top:0;z-index:20;background:var(--g);color:#fff;align-items:center;gap:10px;padding:8px 12px}
+.top h1{font-size:1.15rem;margin:0;flex:1}
+.ic{background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
+.lay{display:flex;align-items:flex-start}
+#nav{width:228px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;background:var(--gd);color:#fff;padding:12px 8px}
+#nav .brand{font-size:1.3rem;font-weight:700;padding:8px 10px 14px;display:block}
+#nav a{display:block;padding:8px 12px;border-radius:10px;color:#dcefe5}
+#nav a:hover{background:rgba(255,255,255,.1)}#nav a.on{background:#fff;color:var(--gd);font-weight:700}
+#nav .who{font-size:.85rem;color:#b8d6c8;padding:10px 12px;border-top:1px solid rgba(255,255,255,.2);margin-top:10px}
+main{flex:1;min-width:0;padding:16px;max-width:1150px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.ph h2{flex:1}
+.btn{display:inline-block;border:1px solid var(--bd);background:#fff;color:var(--tx);padding:7px 14px;border-radius:10px;cursor:pointer;font:inherit}
+.btn:hover{background:var(--gl)}.btn.pri{background:var(--g);color:#fff;border-color:var(--g)}.btn.pri:hover{background:var(--gd)}
+.btn.bad{background:var(--bad);color:#fff;border-color:var(--bad)}.btn.sm{padding:3px 10px;font-size:.9rem}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{font:inherit;padding:7px 10px;border:1px solid #c9d3cc;border-radius:10px;background:#fff;width:100%;color:var(--tx)}
+input:focus,select:focus,textarea:focus{outline:2px solid #9fd2bb;border-color:var(--g)}
+.bar input,.bar select{width:auto;flex:1;min-width:130px}
+.fl{display:block}.fl>span{display:block;font-size:.88rem;color:var(--mu);margin-bottom:2px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.w2{grid-column:1/-1}
+.ck{display:inline-flex;gap:6px;align-items:center;margin:2px 10px 2px 0}.ck input{width:auto}
+fieldset{border:1px solid var(--bd);border-radius:14px;background:#fff;margin:0 0 12px;padding:10px 14px}
+legend{font-weight:700;color:var(--gd);padding:0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.stat{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.stat:hover{border-color:var(--g);box-shadow:0 2px 8px #0001}.stat span{font-size:1.5rem}.stat b{font-size:1.7rem;color:var(--g);line-height:1.2}.stat small{font-size:.9rem}
+.row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid #eef1ee;background:#fff}
+.row:hover{background:var(--gl)}.row>div{flex:1;min-width:0}.row small{display:block}
+.list{background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden}.list .row:last-child{border:0}
+.av{border-radius:50%;object-fit:cover;flex:none;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.av.ph.m{background:var(--m)}.av.ph.f{background:var(--f)}
+.tag{font-style:normal;font-size:.75rem;background:#eef1ee;color:var(--mu);border-radius:8px;padding:0 7px;margin-inline-start:4px}.tag.d{background:#333;color:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--bd);border-radius:20px;padding:3px 10px 3px 4px;margin:3px}
+.chip:hover{background:var(--gl)}.chip small{font-size:.78rem}
+.chip.t{padding:3px 12px}
+.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 14px}.info div{border-bottom:1px dashed #e3e9e4;padding:2px 0}.info small{display:block;font-size:.8rem}
+.hero{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.pgal figure{margin:0;position:relative;cursor:pointer}.pgal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--bd)}
+.pgal figcaption{font-size:.78rem;color:var(--mu);text-align:center}.pgal .star{position:absolute;top:4px;right:4px;background:#fff9;border-radius:50%;padding:0 4px}
+#modal{display:none;position:fixed;inset:0;background:#0007;z-index:50;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px}
+#modal.on{display:flex}.mb{background:#fff;border-radius:16px;padding:16px;width:min(560px,100%);margin:auto}.mb.wide{width:min(900px,100%)}
+.mb img.big{max-width:100%;max-height:70vh;display:block;margin:0 auto 8px;border-radius:10px}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:6px;align-items:center}
+#toast div{background:#222;color:#fff;border-radius:10px;padding:8px 16px}#toast .bad{background:var(--bad)}
+.pk{position:relative}.pk .x{position:absolute;left:6px;top:5px;border:0;background:none;color:var(--mu);cursor:pointer}
+.pk-list{position:absolute;z-index:15;right:0;left:0;background:#fff;border:1px solid var(--bd);border-radius:10px;box-shadow:0 4px 14px #0002;max-height:260px;overflow:auto}
+.pk-list:empty{display:none}.pk-i{display:flex;align-items:center;gap:8px;padding:5px 10px;cursor:pointer}.pk-i:hover{background:var(--gl)}
+.empty{text-align:center;color:var(--mu);padding:30px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tw{overflow:auto;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px;max-height:78vh}
+.tree{direction:ltr;display:table;margin:0 auto}
+.tree ul{padding-top:22px;position:relative;display:flex;justify-content:center;margin:0;padding-left:0;padding-right:0}
+.tree li{list-style:none;text-align:center;position:relative;padding:22px 6px 0}
+.tree li::before,.tree li::after{content:'';position:absolute;top:0;right:50%;border-top:2px solid #b9c7bd;width:50%;height:22px}
+.tree li::after{right:auto;left:50%;border-left:2px solid #b9c7bd}
+.tree li:only-child::before,.tree li:only-child::after{display:none}.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0 none}
+.tree li:last-child::before{border-right:2px solid #b9c7bd;border-radius:0 8px 0 0}.tree li:first-child::after{border-radius:8px 0 0 0}
+.tree ul ul::before{content:'';position:absolute;top:0;left:50%;border-left:2px solid #b9c7bd;height:22px}
+.tree li.col>ul{display:none}
+.pr{direction:rtl;display:inline-flex;align-items:center;gap:4px}.mar{color:var(--gold)}
+.nd{display:flex;flex-direction:column;align-items:center;background:#fff;border:2px solid var(--bd);border-radius:12px;padding:6px 10px;min-width:96px;max-width:150px;font-size:.92rem;line-height:1.3}
+.nd.m{border-color:#9dbdee}.nd.f{border-color:#eeaac1}.nd.dead{background:#f1f1f1}.nd:hover{box-shadow:0 2px 8px #0003}
+.nd b{font-weight:600}.nd small{font-size:.75rem}
+.tg{display:block;margin:4px auto 0;background:var(--g);color:#fff;border:0;border-radius:12px;min-width:24px;cursor:pointer;font:inherit;font-size:.8rem}
+.tl details{margin-inline-start:18px}.tl summary{cursor:pointer;padding:3px 0}.tl .leaf{margin-inline-start:18px;padding:3px 0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal div{background:#fff;border:1px solid var(--bd);border-radius:8px;min-height:46px;padding:2px;font-size:.9rem}.cal .h{background:var(--gl);min-height:0}.cal .t{border-color:var(--g);background:var(--gl)}
+.cal i{display:block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin:1px auto;display:inline-block}
+.auth{max-width:380px;margin:8vh auto;background:#fff;border:1px solid var(--bd);border-radius:16px;padding:20px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.9rem}td,th{border:1px solid var(--bd);padding:4px 8px;text-align:right}
+@media(max-width:820px){.top{display:flex}.lay{display:block}#nav{position:fixed;top:0;right:0;z-index:40;height:100vh;transform:translateX(100%);transition:.2s}#nav.open{transform:none}main{padding:10px}}
+@media print{#nav,.top,.noprint,#toast{display:none!important}.lay{display:block}body{background:#fff}.tw{overflow:visible;max-height:none;border:0}.tree{zoom:1!important}@page{size:landscape;margin:10mm}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script>
+'use strict';
+/* ================= بنیادی مددگار ================= */
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const nowISO=()=>new Date().toISOString();
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const norm=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
+const fmtDate=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString('ur-PK-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})};
+const fmtTS=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('ur-PK-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})};
+const MONTHS=['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+const PERMS={add:'نیا فرد شامل کرنا',edit:'پروفائل میں ترمیم',photos:'تصاویر شامل/تبدیل کرنا',manage:'خاندان، قوم، علاقہ، گھر، شعبہ کا انتظام',delete:'ریکارڈ اور تصاویر حذف کرنا',private:'نجی فون نمبر اور مکمل پتے دیکھنا'};
+const PTYPES=['ملک','صوبہ','ڈویژن','ضلع','تحصیل','شہر / قصبہ','بستی','موضع','گاؤں','محلہ','گلی','تاریخی مقام'];
+const VILL=['بستی','موضع','گاؤں','محلہ'];
+const MARITAL=['','غیر شادی شدہ','شادی شدہ','بیوہ / رنڈوا','طلاق یافتہ'];
+const DEF_FIELDS=['تعلیم','طب','کاروبار','زراعت','سرکاری ملازمت','نجی ملازمت','انجینئرنگ','ٹیکنالوجی','دینی خدمات','وکالت','صنعت','دیگر'];
+const E={
+ qaums:{one:'قوم / برادری',many:'قومیں اور برادریاں',ic:'🧬'},
+ families:{one:'خاندان',many:'خاندان',ic:'👨‍👩‍👧‍👦'},
+ branches:{one:'خاندانی شاخ',many:'خاندانی شاخیں',ic:'🌿'},
+ places:{one:'علاقہ',many:'بستیاں اور علاقے',ic:'📍'},
+ houses:{one:'گھر / مکان',many:'گھر اور مکانات',ic:'🏠'},
+ fields:{one:'شعبہ',many:'شعبہ جات',ic:'💼'}};
+const REFS={qaums:[['persons','qaumId'],['families','qaumId'],['houses','qaumId']],families:[['persons','familyId'],['houses','familyId']],branches:[['persons','branchId']],places:[['persons','curPlaceId'],['persons','permPlaceId'],['persons','oldPlaceId'],['houses','placeId']],houses:[['persons','houseId']],fields:[]};
+
+/* ================= ڈیٹا بیس (IndexedDB) ================= */
+const STORES=['persons','qaums','families','branches','places','houses','fields','photos','log','events','users','meta'];
+let idb,cur=null,ver=0;const D={};
+const rq=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('raagheer_shajra',1);r.onupgradeneeded=()=>{[...STORES,'photoData'].forEach(s=>{if(!r.result.objectStoreNames.contains(s))r.result.createObjectStore(s,{keyPath:'id'})})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const os=(s,m='readonly')=>idb.transaction(s,m).objectStore(s);
+function wr(s,fn){const t=idb.transaction(s,'readwrite');t.onerror=t.onabort=()=>toast('⚠️ ڈیٹا محفوظ نہیں ہو سکا (جگہ ختم ہو سکتی ہے)','bad');fn(t.objectStore(s))}
+const put=(s,r)=>{D[s][r.id]=r;ver++;wr(s,o=>o.put(r));return r};
+const del=(s,id)=>{delete D[s][id];ver++;wr(s,o=>o.delete(id))};
+const putPD=(id,data)=>wr('photoData',o=>o.put({id,data}));
+const getPD=id=>rq(os('photoData').get(id)).then(r=>r&&r.data);
+async function loadAll(){for(const s of STORES){D[s]={};(await rq(os(s).getAll())).forEach(x=>D[s][x.id]=x)}
+ {const us=Object.values(D.users);if(us.length&&!us.some(u=>u.super)){const a=us.find(u=>u.admin);if(a)put('users',{...a,super:true})}}
+ if(!D.meta.cfg)put('meta',{id:'cfg',seq:0});
+ if(!D.meta.cfg.seeded){DEF_FIELDS.forEach(n=>put('fields',{id:uid(),name:n}));put('meta',{...D.meta.cfg,seeded:true})}}
+function nextCode(){const c=D.meta.cfg;put('meta',{...c,seq:c.seq+1});return'RS-'+String(c.seq+1).padStart(5,'0')}
+function logA(action,desc,pid){put('log',{id:uid(),ts:nowISO(),user:cur?cur.name:'',action,desc,pid:pid||null})}
+
+/* ================= صارف اور اجازتیں ================= */
+async function hash(pin){const s='rs-v1:'+pin;if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return'x'+h}
+const isSuper=()=>!!cur&&!!cur.super;
+const can=k=>!!cur&&(cur.admin||(cur.perms||[]).includes(k));
+const canSeePrivate=p=>!!cur&&(cur.admin||(can('private')&&(!(cur.familyIds||[]).length||(cur.familyIds||[]).includes(p&&p.familyId))));
+
+/* ================= نام، عمر، رشتے ================= */
+const pname=p=>p?(p.nameUr||p.nameEn||'بے نام'):'';
+const byName=(a,b)=>String(a.nameUr||a.name||a.nameEn||'').localeCompare(String(b.nameUr||b.name||b.nameEn||''),'ur');
+const byDob=(a,b)=>(a.dob||'9999').localeCompare(b.dob||'9999')||byName(a,b);
+function ageOf(p){if(!p||!p.dob)return null;const b=new Date(p.dob+'T00:00:00');if(isNaN(b))return null;const e=p.deathDate?new Date(p.deathDate+'T00:00:00'):new Date();let a=e.getFullYear()-b.getFullYear();const m=e.getMonth()-b.getMonth();if(m<0||(m===0&&e.getDate()<b.getDate()))a--;return a<0?null:a}
+const P=()=>Object.values(D.persons),active=()=>P().filter(p=>!p.archived);
+let IDXv=-1,IDXc;
+function idx(){if(IDXv===ver)return IDXc;const kidsOf={},placeKids={};
+ active().forEach(p=>{if(p.fatherId)(kidsOf[p.fatherId]||(kidsOf[p.fatherId]=[])).push(p);if(p.motherId&&p.motherId!==p.fatherId)(kidsOf[p.motherId]||(kidsOf[p.motherId]=[])).push(p)});
+ Object.values(D.places).forEach(pl=>{if(pl.parentId)(placeKids[pl.parentId]||(placeKids[pl.parentId]=[])).push(pl.id)});
+ IDXc={kidsOf,placeKids};IDXv=ver;return IDXc}
+const kidsOf=id=>id?(idx().kidsOf[id]||[]):[];
+function subtree(id){const s=new Set([id]),q=[id],pk=idx().placeKids;while(q.length){const x=q.pop();(pk[x]||[]).forEach(c=>{if(!s.has(c)){s.add(c);q.push(c)}})}return s}
+const spouses=p=>(p.spouseIds||[]).map(i=>D.persons[i]).filter(x=>x&&!x.archived);
+function sibs(p){const m=new Map();[p.fatherId,p.motherId].forEach(pid=>kidsOf(pid).forEach(c=>{if(c.id!==p.id)m.set(c.id,c)}));return[...m.values()]}
+function isDesc(a,of){const seen=new Set(),q=[of];while(q.length){const x=q.pop();for(const c of kidsOf(x)){if(c.id===a)return true;if(!seen.has(c.id)){seen.add(c.id);q.push(c.id)}}}return false}
+function placePath(id){const o=[];let p=D.places[id],g=0;while(p&&g++<15){o.unshift(p.name);p=D.places[p.parentId]}return o.join(' › ')}
+function elabel(st,x){switch(st){case'places':return placePath(x.id);case'houses':return'گھر '+(x.number||'؟')+(x.headId&&D.persons[x.headId]?' — '+pname(D.persons[x.headId]):'');case'branches':return x.name+(D.families[x.familyId]?' ('+D.families[x.familyId].name+')':'');default:return x.name}}
+function members(st,id){const A=active();switch(st){
+ case'qaums':return A.filter(p=>p.qaumId===id);case'families':return A.filter(p=>p.familyId===id);
+ case'branches':return A.filter(p=>p.branchId===id);case'houses':return A.filter(p=>p.houseId===id);
+ case'fields':return A.filter(p=>(p.fieldIds||[]).includes(id));
+ case'places':{const s=subtree(id);return A.filter(p=>s.has(p.curPlaceId)||s.has(p.permPlaceId))}}return[]}
+const famName=p=>D.families[p.familyId]?D.families[p.familyId].name:'',qaumName=p=>D.qaums[p.qaumId]?D.qaums[p.qaumId].name:'';
+const placeShort=p=>{const x=D.places[p.curPlaceId||p.permPlaceId];return x?x.name:''};
+const hay0=p=>norm([p.nameUr,p.nameEn,p.nick,p.code].join(' '));
+function hay(p){const pl=[p.curPlaceId,p.permPlaceId,p.oldPlaceId].map(placePath).join(' ');const f=(p.fieldIds||[]).map(i=>D.fields[i]&&D.fields[i].name).join(' ');
+ return norm([p.nameUr,p.nameEn,p.nick,p.code,famName(p),D.branches[p.branchId]&&D.branches[p.branchId].name,qaumName(p),pl,D.houses[p.houseId]&&D.houses[p.houseId].number,f,p.job,p.business,p.education,p.birthPlace,canSeePrivate(p)?[p.mobile,p.whatsapp].join(' '):''].join(' '))}
+const missing=p=>{const m=[];if(!p.gender)m.push('جنس');if(!p.dob)m.push('تاریخِ پیدائش');if(!p.qaumId)m.push('قوم');if(!p.familyId)m.push('خاندان');if(!p.curPlaceId&&!p.permPlaceId)m.push('علاقہ');return m};
+const sub=p=>{const f=D.persons[p.fatherId];return[ageOf(p)!==null?ageOf(p)+' سال':'',f?(p.gender==='F'?'دختر ':'ولد ')+pname(f):'',famName(p),qaumName(p),placeShort(p)].filter(Boolean).join(' · ')};
+
+/* ================= UI مددگار ================= */
+const view=h=>{$('#main').innerHTML=h;window.scrollTo(0,0)};
+function toast(m,c=''){const t=document.createElement('div');t.textContent=m;t.className=c;$('#toast').appendChild(t);setTimeout(()=>t.remove(),3200)}
+let mcancel=null;
+function modal(h,cancel,wide){$('#modal').innerHTML=`<div class="mb${wide?' wide':''}">${h}</div>`;$('#modal').classList.add('on');mcancel=cancel||null}
+function closeModal(){$('#modal').classList.remove('on');$('#modal').innerHTML='';const c=mcancel;mcancel=null;return c}
+const confirmBox=(msg,ok='ہاں، جاری رکھیں',bad=true)=>new Promise(r=>{modal(`<p>${msg}</p><div class="acts"><button class="btn ${bad?'bad':'pri'}" id="my">${ok}</button><button class="btn" id="mn">منسوخ</button></div>`,()=>r(false));$('#my').onclick=()=>{closeModal();r(true)};$('#mn').onclick=()=>{closeModal();r(false)}});
+const askBox=(label,val='',type='text')=>new Promise(r=>{modal(`<label class="fl"><span>${label}</span><input id="ai" type="${type}" value="${esc(val)}"></label><div class="acts"><button class="btn pri" id="my">ٹھیک ہے</button><button class="btn" id="mn">منسوخ</button></div>`,()=>r(null));const i=$('#ai');i.focus();const go=()=>{const v=i.value.trim();closeModal();r(v||null)};$('#my').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};$('#mn').onclick=()=>{closeModal();r(null)}});
+const notFound=()=>view('<div class="card empty">یہ ریکارڈ نہیں ملا۔</div>'),denied=()=>view('<div class="card empty">🔒 آپ کو اس کام کی اجازت نہیں۔</div>');
+const empty=m=>`<div class="empty">${m}</div>`;
+function av(p,s=44){const ph=p&&p.photoId&&D.photos[p.photoId];return ph?`<img class="av" style="width:${s}px;height:${s}px" src="${ph.thumb}" alt="">`:`<span class="av ph ${p&&p.gender==='F'?'f':'m'}" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.45)}px">${esc([...pname(p)][0]||'؟')}</span>`}
+const personRow=(p,extra='')=>`<a class="row" href="#/person/${esc(p.id)}">${av(p)}<div><b>${esc(pname(p))}${p.nick?` <small style="display:inline">(${esc(p.nick)})</small>`:''}${p.archived?'<em class="tag">غیر فعال</em>':''}${p.deathDate?'<em class="tag d">مرحوم</em>':''}</b><small>${esc(sub(p))}</small>${extra}</div></a>`;
+const chip=(p,l)=>`<a class="chip" href="#/person/${esc(p.id)}">${av(p,30)}<span>${esc(pname(p))}${l?` <small>${esc(l)}</small>`:''}</span></a>`;
+const elink=(st,id)=>D[st][id]?`<a class="chip t" href="#/e/${st}/${esc(id)}">${esc(st==='places'?placePath(id):elabel(st,D[st][id]))}</a>`:'';
+const ph=(t,act='')=>`<div class="ph"><h2>${t}</h2>${act}</div>`;
+/* CSV اور فائل */
+const NATIVE=()=>!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+function download(name,content,type){const b=new Blob([content],{type});
+ if(NATIVE()){const r=new FileReader();r.onload=async()=>{try{const f=await Capacitor.Plugins.Filesystem.writeFile({path:'rs-'+Date.now()+'-'+name.replace(/[^\w.\-]+/g,'_'),data:String(r.result).split(',')[1],directory:'CACHE'});await Capacitor.Plugins.Share.share({title:name,url:f.uri,dialogTitle:'فائل محفوظ کریں / بھیجیں'})}catch(e){toast('⚠️ فائل محفوظ نہیں ہو سکی','bad')}};r.readAsDataURL(b);return}
+const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csv(rows,name){const c=v=>{v=String(v??'');if(/^[=@]|^[+\-][^\d\s]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};download(name+'.csv','﻿'+rows.map(r=>r.map(c).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+function exportPersons(L,name){const pv=p=>canSeePrivate(p);csv([['ID','نام','انگریزی نام','عرف','جنس','تاریخ پیدائش','عمر','وفات','والد ID','والد','والدہ ID','والدہ','شریک حیات','قوم','خاندان','شاخ','گھر','علاقہ','شعبے','پیشہ','کاروبار/ملازمت','موبائل','واٹس ایپ']].concat(L.map(p=>[p.code,p.nameUr,p.nameEn,p.nick,p.gender==='M'?'مرد':p.gender==='F'?'عورت':'',p.dob,ageOf(p)??'',p.deathDate,D.persons[p.fatherId]?D.persons[p.fatherId].code:'',pname(D.persons[p.fatherId]),D.persons[p.motherId]?D.persons[p.motherId].code:'',pname(D.persons[p.motherId]),spouses(p).map(pname).join('، '),qaumName(p),famName(p),D.branches[p.branchId]?D.branches[p.branchId].name:'',D.houses[p.houseId]?elabel('houses',D.houses[p.houseId]):'',placePath(p.curPlaceId||p.permPlaceId),(p.fieldIds||[]).map(i=>D.fields[i]&&D.fields[i].name).filter(Boolean).join('، '),p.job,p.business,pv(p)?p.mobile:'',pv(p)?p.whatsapp:''])),name)}
+function exportEntity(st,name){const rows=[[E[st].one,'ID','نام','والد','خاندان','قوم','علاقہ']];Object.values(D[st]).sort(byName).forEach(x=>members(st,x.id).sort(byName).forEach(p=>rows.push([elabel(st,x),p.code,pname(p),pname(D.persons[p.fatherId]),famName(p),qaumName(p),placeShort(p)])));csv(rows,name)}
+
+/* ================= تصاویر ================= */
+const loadImg=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>no(new Error('تصویر نہیں کھل سکی'));i.src=u});
+function scaled(img,max,q){const r=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*r));c.height=Math.max(1,Math.round(img.height*r));c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
+async function addPhotos(files,ot,oid,asMain){let n=0;for(const f of files){if(!/^image\//.test(f.type))continue;try{const img=await loadImg(f),id=uid();putPD(id,scaled(img,1400,.82));put('photos',{id,ot,oid,desc:'',date:todayStr(),thumb:scaled(img,260,.75),created:nowISO()});n++;
+ if(ot==='person'){const p=D.persons[oid];if(p&&(asMain||!p.photoId))put('persons',{...p,photoId:id,updated:nowISO()})}}catch(e){toast('⚠️ '+e.message,'bad')}}
+ if(n){logA('تصویر',n+' تصویر/تصاویر شامل کیں',ot==='person'?oid:null);toast(n+' تصویر محفوظ ہو گئی')}return n}
+const galleryHTML=(ot,oid)=>{const L=Object.values(D.photos).filter(x=>x.ot===ot&&x.oid===oid).sort((a,b)=>b.created.localeCompare(a.created));const main=ot==='person'&&D.persons[oid]&&D.persons[oid].photoId;
+ return`<div class="card"><div class="ph"><h3 style="flex:1">📷 تصاویر (${L.length})</h3>${can('photos')?`<button class="btn sm pri" data-act="ph-add" data-ot="${ot}" data-oid="${esc(oid)}">＋ تصاویر شامل کریں</button>`:''}</div>${L.length?`<div class="pgal">${L.map(x=>`<figure data-act="ph-view" data-id="${esc(x.id)}"><img src="${x.thumb}" alt="">${x.id===main?'<span class="star">⭐</span>':''}<figcaption>${esc(x.desc||fmtDate(x.date))}</figcaption></figure>`).join('')}</div>`:empty('ابھی کوئی تصویر نہیں')}</div>`};
+function filePick(multi,cb){const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=multi;i.onchange=()=>cb([...i.files]);i.click()}
+
+/* ================= فارم کے اجزاء ================= */
+function entOpts(st,sel,flt,nw=true){let a=Object.values(D[st]);if(flt)a=a.filter(flt);a=a.map(x=>[x,elabel(st,x)]).sort((x,y)=>x[1].localeCompare(y[1],'ur'));return'<option value="">—</option>'+a.map(([x,l])=>`<option value="${esc(x.id)}"${x.id===sel?' selected':''}>${esc(l)}</option>`).join('')+(nw&&(can('add')||can('manage'))?'<option value="__new">＋ نیا شامل کریں…</option>':'')}
+const pkHTML=(name,label,val,g,nav,nw)=>{const p=val&&D.persons[val];return`<div class="fl"><span>${label}</span><div class="pk" data-g="${g||''}" data-nav="${nav||''}" data-new="${nw?1:''}"><input class="pk-in" autocomplete="off" placeholder="نام لکھ کر تلاش کریں" value="${esc(p?pname(p):'')}"><input type="hidden" name="${name}" value="${esc(val||'')}"><button type="button" class="x" data-act="pk-clear">✕</button><div class="pk-list"></div></div></div>`};
+const fT=(n,l,v='',t='text',x='')=>`<label class="fl"><span>${l}</span><input name="${n}" type="${t}" value="${esc(v)}" ${x}></label>`;
+const fS=(n,l,st,v,flt)=>`<label class="fl"><span>${l}</span><select name="${n}" data-st="${st}">${entOpts(st,v,flt)}</select></label>`;
+const fA=(n,l,v='',r=3)=>`<label class="fl w2"><span>${l}</span><textarea name="${n}" rows="${r}">${esc(v)}</textarea></label>`;
+
+/* ================= روٹر ================= */
+const NAV=[['dash','🏡 ڈیش بورڈ'],['persons','👥 افراد'],['tree','🌳 شجرہ'],['list/qaums','🧬 قومیں'],['list/families','👨‍👩‍👧‍👦 خاندان'],['list/branches','🌿 شاخیں'],['list/places','📍 بستیاں'],['list/houses','🏠 گھر'],['list/fields','💼 شعبہ جات'],['events','🎉 تقریبات'],['log','🕘 تبدیلیوں کی تاریخ'],['settings','⚙️ ترتیبات']];
+function shell(){$('#app').innerHTML=`<header class="top"><button class="ic" data-act="menu">☰</button><h1>🌳 راغیر شجرہ</h1>${can('add')?'<a class="btn sm pri" href="#/person/new">＋ فرد</a>':''}</header><div class="lay"><nav id="nav"><a class="brand" href="#/dash">🌳 راغیر شجرہ</a>${NAV.map(([h,l])=>`<a href="#/${h}">${l}</a>`).join('')}<div class="who">👤 ${esc(cur.name)}<br><a href="#" data-act="logout" style="padding:0;color:#fff;text-decoration:underline">لاگ آؤٹ</a></div></nav><main id="main"></main></div>`}
+function route(){if(!cur)return;const h=location.hash.slice(1)||'/dash',[path,qs]=h.split('?'),a=path.split('/').filter(Boolean),q=Object.fromEntries(new URLSearchParams(qs||'')),p0=a[0]||'dash';
+ $('#nav').classList.remove('open');const key=p0==='list'||p0==='e'?'list/'+a[1]:p0==='person'?'persons':p0;
+ $$('#nav a[href^="#/"]').forEach(x=>x.classList.toggle('on',x.getAttribute('href').slice(2)===key));
+ try{switch(p0){case'persons':personsPage(q);break;case'person':a[1]==='new'?personForm('new',q):a[2]==='edit'?personForm(a[1],q):profilePage(a[1]);break;case'tree':treePage(a[1]);break;case'list':entListPage(a[1]);break;case'e':entPage(a[1],a[2]);break;case'events':eventsPage();break;case'log':logPage();break;case'settings':settingsPage();break;default:dashPage()}}
+ catch(err){console.error(err);view(`<div class="card">⚠️ خرابی: ${esc(err.message)}</div>`)}}
+
+/* ================= ڈیش بورڈ ================= */
+function dashPage(){const A=active(),male=A.filter(p=>p.gender==='M').length,fem=A.filter(p=>p.gender==='F').length,kids=A.filter(p=>{const a=ageOf(p);return a!==null&&a<18&&!p.deathDate}).length,inc=A.filter(p=>missing(p).length).length,
+ biz=new Set(A.map(p=>norm(p.business)).filter(Boolean)).size,vill=Object.values(D.places).filter(x=>VILL.includes(x.type)).length;
+ const st=(n,l,h,i)=>`<a class="stat" href="${h}"><span>${i}</span><b>${n}</b><small>${l}</small></a>`;
+ const rec=[...A].sort((a,b)=>b.created.localeCompare(a.created)).slice(0,6),chg=[...A].filter(p=>p.updated>p.created).sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,6),ev=upcoming(30).slice(0,5),lb=D.meta.cfg.lastBackup,oldB=!lb||(Date.now()-new Date(lb))>7*864e5,
+ bn=cur.admin&&A.length&&oldB?`<div class="card" style="border-color:var(--gold);background:#fff8e6">💾 ${lb?'آخری بیک اپ: '+fmtTS(lb):'ابھی تک بیک اپ نہیں لیا۔'} ڈیٹا کی حفاظت کے لیے بیک اپ لیں۔ <a class="btn sm pri" href="#/settings">اب لیں</a></div>`:'',
+ ab=[['0–17',a=>a<18],['18–40',a=>a>=18&&a<=40],['41–60',a=>a>40&&a<=60],['60 سے اوپر',a=>a>60]].map(([l,f])=>[l,A.filter(p=>!p.deathDate&&ageOf(p)!==null&&f(ageOf(p))).length]),mx=Math.max(1,...ab.map(x=>x[1]));
+ view(ph('🏡 ڈیش بورڈ',can('add')?'<a class="btn pri" href="#/person/new">＋ نیا فرد</a>':'')+bn+`<div class="grid">${st(A.length,'کل افراد','#/persons?f=all','👥')}${st(Object.keys(D.families).length,'کل خاندان','#/list/families','👨‍👩‍👧‍👦')}${st(Object.keys(D.branches).length,'خاندانی شاخیں','#/list/branches','🌿')}${st(Object.keys(D.houses).length,'کل گھر','#/list/houses','🏠')}${st(Object.keys(D.qaums).length,'قومیں / برادریاں','#/list/qaums','🧬')}${st(vill,'بستیاں، گاؤں، محلے','#/list/places','📍')}${st(Object.keys(D.fields).length,'شعبہ جات','#/list/fields','💼')}${biz?st(biz,'کاروبار / ادارے','#/persons?f=business','🏢'):''}${st(male,'مرد','#/persons?f=male','👨')}${st(fem,'خواتین','#/persons?f=female','👩')}${st(kids,'بچے (18 سے کم)','#/persons?f=child','🧒')}${st(inc,'نامکمل پروفائلز','#/persons?f=incomplete','📝')}</div>
+${A.length?`<div class="card" style="margin-top:14px"><h3>📊 عمر کے گروہ (حیات افراد)</h3>${ab.map(([l,n])=>`<div style="display:flex;align-items:center;gap:8px"><span style="width:84px">${l}</span><div style="flex:1;background:#eef1ee;border-radius:8px"><div style="width:${Math.round(n/mx*100)}%;min-width:2px;background:var(--g);height:14px;border-radius:8px"></div></div><b>${n}</b></div>`).join('')}</div>`:''}
+ <div class="ph" style="margin-top:14px"><h3 style="flex:1">🎉 آنے والی تقریبات</h3><a class="btn sm" href="#/events">سب</a></div><div class="list">${ev.length?ev.map(evRow).join(''):empty('اگلے 30 دنوں میں کوئی تقریب نہیں')}</div>
+ <div class="ph" style="margin-top:14px"><h3 style="flex:1">🆕 حال ہی میں شامل</h3><a class="btn sm" href="#/persons?f=recent">سب</a></div><div class="list">${rec.length?rec.map(p=>personRow(p)).join(''):empty('ابھی کوئی فرد شامل نہیں۔ اوپر "نیا فرد" سے شروع کریں۔')}</div>
+ <div class="ph" style="margin-top:14px"><h3 style="flex:1">✏️ حال ہی میں تبدیل شدہ</h3><a class="btn sm" href="#/persons?f=changed">سب</a></div><div class="list">${chg.length?chg.map(p=>personRow(p)).join(''):empty('کوئی تبدیلی نہیں')}</div>`)}
+
+/* ================= افراد کی فہرست ================= */
+let PS={},PN=200;
+function personsPage(q){PS={f:'',q:'',qaumId:'',familyId:'',branchId:'',placeId:'',houseId:'',fieldId:'',gender:'',sort:'name',...q};PN=200;
+ const o=(st,k,l)=>`<select data-pf="${k}"><option value="">${l}</option>${entOpts(st,PS[k],null,false).replace('<option value="">—</option>','')}</select>`;
+ view(ph('👥 افراد',`<button class="btn" data-act="ex-list">⬇️ Excel/CSV</button>${can('add')?'<a class="btn pri" href="#/person/new">＋ نیا فرد</a>':''}`)+`<div class="card"><div class="bar"><input data-pf="q" placeholder="🔍 نام، عرف، خاندان، قوم، بستی، گھر، شعبہ، موبائل…" value="${esc(PS.q)}" style="min-width:230px;flex:2">
+ <select data-pf="f"><option value="">تمام فعال</option>${[['male','مرد'],['female','خواتین'],['child','بچے'],['incomplete','نامکمل'],['recent','حال میں شامل'],['changed','حال میں تبدیل'],['business','کاروبار/ادارہ والے'],['deceased','مرحومین'],['archived','غیر فعال']].map(([v,l])=>`<option value="${v}"${PS.f===v?' selected':''}>${l}</option>`).join('')}</select>
+ ${o('qaums','qaumId','تمام قومیں')}${o('families','familyId','تمام خاندان')}${o('branches','branchId','تمام شاخیں')}${o('places','placeId','تمام علاقے')}${o('houses','houseId','تمام گھر')}${o('fields','fieldId','تمام شعبے')}
+ <select data-pf="sort">${[['name','نام کے مطابق'],['age','عمر (بڑے پہلے)'],['recent','نئے پہلے']].map(([v,l])=>`<option value="${v}"${PS.sort===v?' selected':''}>${l}</option>`).join('')}</select></div></div><div id="plist"></div>`);fillList()}
+function filtered(){let L=PS.f==='archived'?P().filter(p=>p.archived):active();const d30=new Date(Date.now()-30*864e5).toISOString();
+ const F={male:p=>p.gender==='M',female:p=>p.gender==='F',child:p=>{const a=ageOf(p);return a!==null&&a<18&&!p.deathDate},incomplete:p=>missing(p).length,recent:p=>p.created>d30,changed:p=>p.updated>p.created&&p.updated>d30,business:p=>p.business,deceased:p=>p.deathDate};
+ if(F[PS.f])L=L.filter(F[PS.f]);if(PS.gender)L=L.filter(p=>p.gender===PS.gender);
+ if(PS.q){const t=norm(PS.q);L=L.filter(p=>hay(p).includes(t))}
+ if(PS.qaumId)L=L.filter(p=>p.qaumId===PS.qaumId);if(PS.familyId)L=L.filter(p=>p.familyId===PS.familyId);if(PS.branchId)L=L.filter(p=>p.branchId===PS.branchId);if(PS.houseId)L=L.filter(p=>p.houseId===PS.houseId);
+ if(PS.fieldId)L=L.filter(p=>(p.fieldIds||[]).includes(PS.fieldId));
+ if(PS.placeId){const s=subtree(PS.placeId);L=L.filter(p=>s.has(p.curPlaceId)||s.has(p.permPlaceId)||s.has(p.oldPlaceId))}
+ return L.sort(PS.sort==='age'?byDob:PS.sort==='recent'?(a,b)=>b.created.localeCompare(a.created):byName)}
+function fillList(){const L=filtered();$('#plist').innerHTML=`<p class="mu">کل: <b>${L.length}</b> افراد</p><div class="list">${L.length?L.slice(0,PN).map(p=>personRow(p,PS.f==='incomplete'?`<small style="color:var(--bad)">کمی: ${esc(missing(p).join('، '))}</small>`:'')).join(''):empty('کوئی فرد نہیں ملا')}</div>${L.length>PN?'<p style="text-align:center"><button class="btn" data-act="more">مزید دکھائیں</button></p>':''}`}
+
+/* ================= پروفائل ================= */
+function profilePage(id){const p=D.persons[id];if(!p)return notFound();const pv=canSeePrivate(p),f=D.persons[p.fatherId],m=D.persons[p.motherId],G=[];
+ const grp=(t,it)=>{it=it.filter(i=>i.p);if(it.length)G.push(`<div><b>${t}</b><div>${it.map(i=>chip(i.p,i.l)).join('')}</div></div>`)};
+ grp('والدین',[{p:f,l:'والد'},{p:m,l:'والدہ'}]);
+ grp('دادا، دادی، نانا، نانی',[{p:f&&D.persons[f.fatherId],l:'دادا'},{p:f&&D.persons[f.motherId],l:'دادی'},{p:m&&D.persons[m.fatherId],l:'نانا'},{p:m&&D.persons[m.motherId],l:'نانی'}]);
+ grp('شریکِ حیات',spouses(p).map(s=>({p:s,l:s.gender==='F'?'بیوی':s.gender==='M'?'شوہر':'شریکِ حیات'})));
+ const ks=kidsOf(p.id).slice().sort(byDob);grp('بچے',ks.map(c=>({p:c,l:c.gender==='F'?'بیٹی':c.gender==='M'?'بیٹا':'بچہ'})));
+ const sb=sibs(p).sort(byDob);grp('بھائی بہن',sb.map(s=>{const both=p.fatherId&&p.fatherId===s.fatherId&&p.motherId&&p.motherId===s.motherId;let l=s.gender==='F'?'بہن':s.gender==='M'?'بھائی':'بھائی/بہن';if(!both)l+=p.fatherId&&p.fatherId===s.fatherId?' (باپ شریک)':' (ماں شریک)';return{p:s,l}}));
+ const unc=[];if(f)sibs(f).forEach(s=>unc.push({p:s,l:s.gender==='F'?'پھوپھی':s.gender==='M'?'چچا':'چچا/پھوپھی'}));if(m)sibs(m).forEach(s=>unc.push({p:s,l:s.gender==='F'?'خالہ':s.gender==='M'?'ماموں':'ماموں/خالہ'}));grp('چچا، پھوپھی، ماموں، خالہ',unc);
+ const nep=[];sb.forEach(s=>kidsOf(s.id).forEach(c=>nep.push({p:c,l:s.gender==='F'?(c.gender==='F'?'بھانجی':'بھانجا'):(c.gender==='F'?'بھتیجی':'بھتیجا')})));grp('بھتیجے، بھتیجیاں، بھانجے، بھانجیاں',nep);
+ const gc=[];ks.forEach(c=>kidsOf(c.id).forEach(g=>gc.push({p:g,l:c.gender==='F'?(g.gender==='F'?'نواسی':'نواسا'):(g.gender==='F'?'پوتی':'پوتا')})));grp('پوتے، پوتیاں، نواسے، نواسیاں',gc);
+ const I=(l,v)=>v?`<div><small>${l}</small>${v}</div>`:'',a=ageOf(p),fl=(p.fieldIds||[]).map(i=>elink('fields',i)).join('');
+ const act=[can('edit')?`<a class="btn sm pri" href="#/person/${p.id}/edit">✏️ ترمیم</a>`:'',can('add')?`<a class="btn sm" href="#/person/new?${p.gender==='F'?'mother='+p.id+(spouses(p)[0]?'&father='+spouses(p)[0].id:''):'father='+p.id+(spouses(p)[0]?'&mother='+spouses(p)[0].id:'')}">👶 بچہ شامل کریں</a><a class="btn sm" href="#/person/new?spouse=${p.id}">💍 شریکِ حیات شامل کریں</a>${f||m?`<a class="btn sm" href="#/person/new?father=${p.fatherId||''}&mother=${p.motherId||''}">👫 بھائی / بہن شامل کریں</a>`:''}${f?'':`<a class="btn sm" href="#/person/new?linkChild=${p.id}&role=father">👨 والد شامل کریں</a>`}${m?'':`<a class="btn sm" href="#/person/new?linkChild=${p.id}&role=mother">👩 والدہ شامل کریں</a>`}`:'',`<a class="btn sm" href="#/tree/${p.id}">🌳 شجرہ</a>`,p.archived&&can('edit')?'<button class="btn sm" data-act="restore-p">♻️ بحال کریں</button>':'',can('delete')||can('edit')?`<button class="btn sm bad" data-act="del-p" data-id="${p.id}">🗑 حذف / غیر فعال</button>`:''].join(' ');
+ const hist=Object.values(D.log).filter(l=>l.pid===p.id).sort((x,y)=>y.ts.localeCompare(x.ts)).slice(0,15);
+ view(`<div class="card"><div class="hero">${av(p,84)}<div style="flex:1"><h2>${esc(pname(p))}${p.archived?'<em class="tag">غیر فعال</em>':''}${p.deathDate?'<em class="tag d">مرحوم</em>':''}</h2><div class="mu">${esc(p.nameEn||'')}${p.nick?' · عرف: '+esc(p.nick):''}<br>شناختی نمبر: <b>${esc(p.code)}</b>${a!==null?' · عمر: '+a+' سال':''}</div></div></div><div class="acts noprint">${act}</div></div>
+ <div class="card"><h3>بنیادی معلومات</h3><div class="info">${I('جنس',p.gender==='M'?'مرد':p.gender==='F'?'عورت':'')}${I('تاریخِ پیدائش',fmtDate(p.dob))}${I('جائے پیدائش',esc(p.birthPlace))}${I('ازدواجی حیثیت',esc(p.marital))}${I('شادی کی تاریخ',fmtDate(p.marriageDate))}${I('وفات',fmtDate(p.deathDate))}${I('قوم / برادری',elink('qaums',p.qaumId))}${I('خاندان',elink('families',p.familyId))}${I('خاندانی شاخ',elink('branches',p.branchId))}${I('گھر',elink('houses',p.houseId))}${I('موجودہ علاقہ',elink('places',p.curPlaceId))}${I('مستقل علاقہ',elink('places',p.permPlaceId))}${I('سابقہ علاقہ',elink('places',p.oldPlaceId))}${I('شعبے',fl)}${I('پیشہ',esc(p.job))}${I('ملازمت / کاروبار',esc(p.business))}${I('تعلیم',esc(p.education))}</div></div>
+ ${pv?`<div class="card"><h3>🔒 رابطہ اور پتے</h3><div class="info">${I('موبائل',p.mobile?`<a href="tel:${esc(p.mobile)}" dir="ltr">${esc(p.mobile)}</a>`:'')}${I('واٹس ایپ',p.whatsapp?`<a href="https://wa.me/${esc(p.whatsapp.replace(/\D/g,''))}" target="_blank" dir="ltr">${esc(p.whatsapp)}</a>`:'')}${I('ای میل',esc(p.email))}${I('سوشل میڈیا',esc(p.social))}${I('موجودہ پتہ',esc(p.addrCur))}${I('مستقل پتہ',esc(p.addrPerm))}${I('سابقہ پتہ',esc(p.addrOld))}</div></div>`:'<p class="mu">🔒 فون نمبر اور مکمل پتے صرف مجاز صارفین کو نظر آتے ہیں۔</p>'}
+ ${G.length?`<div class="card"><h3>رشتے</h3><div style="display:grid;gap:8px">${G.join('')}</div></div>`:''}
+ ${p.bio||p.notes?`<div class="card">${p.bio?`<h3>تعارف / سوانح</h3><p style="white-space:pre-wrap">${esc(p.bio)}</p>`:''}${p.notes?`<h3>نوٹس</h3><p style="white-space:pre-wrap">${esc(p.notes)}</p>`:''}</div>`:''}
+ ${galleryHTML('person',p.id)}
+ <div class="card"><h3>🕘 تاریخ</h3><small>بنایا گیا: ${fmtTS(p.created)} · آخری ترمیم: ${fmtTS(p.updated)}</small>${hist.map(l=>`<div><small>${fmtTS(l.ts)} · ${esc(l.user)}</small> — ${esc(l.action)}: ${esc(l.desc)}</div>`).join('')}</div>`)}
+
+/* ================= فرد کا فارم ================= */
+function prefill(q){const d={fieldIds:[],spouseIds:[]},K=['familyId','qaumId','branchId','houseId','curPlaceId','permPlaceId'],inh=(s,ks)=>ks.forEach(k=>{if(s&&s[k]&&!d[k])d[k]=s[k]});
+ if(q.father&&D.persons[q.father])d.fatherId=q.father;if(q.mother&&D.persons[q.mother])d.motherId=q.mother;
+ if(d.fatherId||d.motherId)inh(D.persons[d.fatherId]||D.persons[d.motherId],K);
+ if(q.spouse&&D.persons[q.spouse]){const s=D.persons[q.spouse];d.spouseIds=[s.id];d.gender=s.gender==='M'?'F':s.gender==='F'?'M':'';d.marital='شادی شدہ';inh(s,['houseId','curPlaceId','permPlaceId'])}
+ if(q.linkChild&&D.persons[q.linkChild]){d.gender=q.role==='mother'?'F':'M';if(q.role==='father')inh(D.persons[q.linkChild],K)}return d}
+function personForm(id,q){const ed=id!=='new',old=ed?D.persons[id]:null;if(ed&&!old)return notFound();if(!(ed?can('edit'):can('add')))return denied();
+ const d=ed?old:prefill(q),priv=!ed||canSeePrivate(old),fids=new Set(d.fieldIds||[]);
+ const sel=(n,l,arr)=>`<label class="fl"><span>${l}</span><select name="${n}">${arr.map(([v,t])=>`<option value="${v}"${(d[n]||'')===v?' selected':''}>${t}</option>`).join('')}</select></label>`;
+ view(ph(ed?'✏️ پروفائل میں ترمیم':'➕ نیا فرد')+`<form data-form="person" data-id="${esc(id)}" data-link="${esc(q.linkChild||'')}" data-role="${esc(q.role||'')}">
+ <fieldset><legend>بنیادی معلومات</legend><div class="fgrid">${fT('nameUr','مکمل نام (اردو) *',d.nameUr)}${fT('nameEn','Full name (English)',d.nameEn,'text','dir="ltr"')}${fT('nick','عرف / مختصر نام',d.nick)}${sel('gender','جنس',[['','نامعلوم'],['M','مرد'],['F','عورت']])}${fT('dob','تاریخِ پیدائش',d.dob,'date')}${fT('birthPlace','جائے پیدائش',d.birthPlace)}${sel('marital','ازدواجی حیثیت',MARITAL.map(x=>[x,x||'نامعلوم']))}${fT('marriageDate','شادی کی تاریخ',d.marriageDate,'date')}${fT('deathDate','وفات کی تاریخ (اگر ہو)',d.deathDate,'date')}</div><div id="duphint" class="mu"></div></fieldset>
+ <fieldset><legend>رشتے (موجودہ پروفائلز سے منتخب کریں)</legend><div class="fgrid">${pkHTML('fatherId','والد',d.fatherId,'M')}${pkHTML('motherId','والدہ',d.motherId,'F')}<div class="w2" id="spbox"><b>بیوی / شوہر</b> <small>(ایک سے زیادہ ہو سکتے ہیں — نام لکھ کر موجود فرد چنیں، یا "نیا بنائیں" دبائیں)</small>${(d.spouseIds&&d.spouseIds.length?d.spouseIds:['']).map(s=>pkHTML('spouse','',s,'','',can('add'))).join('')}<button type="button" class="btn sm" data-act="sp-add">＋ ایک اور بیوی / شوہر</button></div>${can('add')?`<div class="w2" id="kbox"><b>نئے بچے</b> <small>(جتنے چاہیں، سب ایک ساتھ)</small><div id="krows"></div><button type="button" class="btn sm" data-act="kid-add">＋ نیا بچہ</button> <button type="button" class="btn sm" data-act="kid-ex">＋ موجودہ فرد کو بچہ بنائیں</button></div>`:''}</div><small>دادا، دادی، نانا، نانی، بھائی بہن وغیرہ والدین کے تعلق سے خود نکل آتے ہیں۔</small></fieldset>
+ <fieldset><legend>تعلق: قوم، خاندان، گھر، علاقہ</legend><div class="fgrid">${fS('qaumId','قوم / برادری','qaums',d.qaumId)}${fS('familyId','خاندان','families',d.familyId)}${fS('branchId','خاندانی شاخ','branches',d.branchId,d.familyId?b=>b.familyId===d.familyId:null)}${fS('houseId','گھر / مکان','houses',d.houseId)}${fS('curPlaceId','موجودہ علاقہ','places',d.curPlaceId)}${fS('permPlaceId','مستقل علاقہ','places',d.permPlaceId)}${fS('oldPlaceId','سابقہ علاقہ','places',d.oldPlaceId)}</div></fieldset>
+ <fieldset><legend>تعلیم، پیشہ اور شعبہ</legend><div class="fgrid">${fT('education','تعلیم',d.education)}${fT('job','پیشہ',d.job)}${fT('business','ملازمت / کاروبار / ادارے کا نام',d.business)}</div><div id="fbox"><span class="mu">شعبے:</span> ${Object.values(D.fields).sort(byName).map(f=>`<label class="ck"><input type="checkbox" name="fieldId" value="${esc(f.id)}"${fids.has(f.id)?' checked':''}> ${esc(f.name)}</label>`).join('')}</div>${can('manage')||can('add')?'<button type="button" class="btn sm" data-act="fld-new">＋ نیا شعبہ</button>':''}</fieldset>
+ ${priv?`<fieldset><legend>🔒 رابطہ اور پتے (نجی)</legend><div class="fgrid">${fT('mobile','موبائل',d.mobile,'tel','dir="ltr"')}${fT('whatsapp','واٹس ایپ',d.whatsapp,'tel','dir="ltr"')}${fT('email','ای میل',d.email,'email','dir="ltr"')}${fT('social','سوشل میڈیا',d.social)}${fT('addrCur','موجودہ پتہ',d.addrCur)}${fT('addrPerm','مستقل پتہ',d.addrPerm)}${fT('addrOld','سابقہ پتہ',d.addrOld)}</div></fieldset>`:''}
+ <fieldset><legend>تعارف، نوٹس اور تصویر</legend><div class="fgrid">${fA('bio','مختصر تعارف / سوانح',d.bio,4)}${fA('notes','اضافی نوٹس',d.notes,2)}${can('photos')?'<label class="fl"><span>پروفائل تصویر (مرکزی)</span><input type="file" name="photo" accept="image/*"></label>':''}</div></fieldset>
+ <div class="acts"><button class="btn pri">💾 محفوظ کریں</button><a class="btn" href="#/${ed?'person/'+id:'persons'}">منسوخ</a></div></form>`)}
+async function savePerson(form){const id=form.dataset.id,ed=id!=='new',old=ed?D.persons[id]:null,rec=ed?{...old}:{id:uid(),code:nextCode(),created:nowISO(),archived:false,fieldIds:[],spouseIds:[]};
+ ['nameUr','nameEn','nick','gender','dob','birthPlace','marital','marriageDate','deathDate','qaumId','familyId','branchId','houseId','curPlaceId','permPlaceId','oldPlaceId','education','job','business','bio','notes','addrCur','addrPerm','addrOld','mobile','whatsapp','email','social'].forEach(n=>{const e=form.elements[n];if(e)rec[n]=e.value.trim()});
+ ['qaumId','familyId','branchId','houseId','curPlaceId','permPlaceId','oldPlaceId'].forEach(k=>{if(!rec[k])rec[k]=null});
+ rec.fatherId=form.elements.fatherId.value||null;rec.motherId=form.elements.motherId.value||null;
+ rec.fieldIds=$$('input[name=fieldId]:checked',form).map(x=>x.value);
+ let sp=[...new Set($$('input[name=spouse]',form).map(x=>x.value).filter(Boolean))];
+ if(!rec.nameUr&&!rec.nameEn)return toast('کم از کم ایک نام لکھیں','bad');
+ if(rec.dob&&rec.dob>todayStr())return toast('تاریخِ پیدائش مستقبل کی نہیں ہو سکتی','bad');
+ if(rec.dob&&rec.deathDate&&rec.deathDate<rec.dob)return toast('وفات کی تاریخ پیدائش سے پہلے نہیں ہو سکتی','bad');
+ if(ed){for(const k of['fatherId','motherId']){if(rec[k]===id||isDesc(rec[k],id))return toast('والد/والدہ خود یا اپنی اولاد نہیں ہو سکتے','bad')}if(sp.includes(id))return toast('شریکِ حیات خود نہیں ہو سکتا','bad')}
+ if(rec.fatherId&&rec.fatherId===rec.motherId)return toast('والد اور والدہ ایک نہیں ہو سکتے','bad');
+ if(!ed){const nu=norm(rec.nameUr),ne=norm(rec.nameEn),dup=active().find(p=>((nu&&norm(p.nameUr)===nu)||(ne&&norm(p.nameEn)===ne))&&((rec.fatherId&&p.fatherId===rec.fatherId)||(rec.dob&&p.dob===rec.dob)));
+  if(dup&&!await confirmBox(`⚠️ ملتا جلتا فرد پہلے سے موجود ہے: <b>${esc(pname(dup))}</b> (${esc(dup.code)}). کیا واقعی نیا پروفائل بنانا ہے؟`,'ہاں، نیا بنائیں'))return}
+ let made=0;const mkStub=(name,gender,extra)=>{const q={id:uid(),code:nextCode(),created:nowISO(),updated:nowISO(),archived:false,nameUr:name,nameEn:'',gender,fieldIds:[],spouseIds:[],...extra};put('persons',q);logA('نیا فرد',pname(q)+' ('+q.code+')',q.id);made++;return q.id};
+ const og=rec.gender==='M'?'F':rec.gender==='F'?'M':'',newIds={};
+ sp=sp.map(v=>v.startsWith('new:')?(newIds[v]=mkStub(v.slice(4),og,{marital:'شادی شدہ',houseId:rec.houseId,curPlaceId:rec.curPlaceId,permPlaceId:rec.permPlaceId,marriageDate:rec.marriageDate||'',spouseIds:[rec.id]})):v);
+ if(sp.length&&!rec.marital)rec.marital='شادی شدہ';rec.spouseIds=sp;rec.updated=nowISO();
+ const oldS=new Set(ed?old.spouseIds||[]:[]);
+ oldS.forEach(s=>{if(!sp.includes(s)&&D.persons[s])put('persons',{...D.persons[s],spouseIds:(D.persons[s].spouseIds||[]).filter(x=>x!==rec.id),updated:nowISO()})});
+ put('persons',rec);
+ sp.forEach(s=>{const o=D.persons[s];if(o&&!(o.spouseIds||[]).includes(rec.id))put('persons',{...o,spouseIds:[...(o.spouseIds||[]),rec.id],marriageDate:o.marriageDate||rec.marriageDate||'',marital:o.marital||'شادی شدہ',updated:nowISO()})});
+ $$('.kid',form).forEach(r=>{const nm=$('[data-k=name]',r).value.trim();if(!nm)return;let o=$('[data-k=other]',r).value;if(newIds[o])o=newIds[o];if(o&&!D.persons[o])o='';const oth=o?D.persons[o]:null,mom=rec.gender==='F'?rec:oth,dad=rec.gender==='F'?oth:rec,src=dad||mom;
+  mkStub(nm,$('[data-k=gender]',r).value,{dob:$('[data-k=dob]',r).value,fatherId:dad?dad.id:null,motherId:mom?mom.id:null,familyId:src.familyId||null,qaumId:src.qaumId||null,branchId:src.branchId||null,houseId:src.houseId||null,curPlaceId:src.curPlaceId||null,permPlaceId:src.permPlaceId||null})});
+ $$('input[name=kidEx]',form).map(x=>x.value).filter(v=>v&&D.persons[v]&&v!==rec.id&&!isDesc(rec.id,v)).forEach(v=>put('persons',{...D.persons[v],[rec.gender==='F'?'motherId':'fatherId']:rec.id,updated:nowISO()}));
+ const lc=form.dataset.link;if(!ed&&lc&&D.persons[lc]){const c=D.persons[lc];put('persons',{...c,[form.dataset.role==='mother'?'motherId':'fatherId']:rec.id,updated:nowISO()})}
+ const ph=form.elements.photo;if(ph&&ph.files.length)await addPhotos([...ph.files],'person',rec.id,true);
+ logA(ed?'ترمیم':'نیا فرد',pname(rec)+' ('+rec.code+')',rec.id);toast('محفوظ ہو گیا ✔'+(made?` (+${made} نئے افراد جڑ گئے)`:''));location.hash='#/person/'+rec.id}
+async function deletePerson(id){const p=D.persons[id];if(!p)return;
+ const kids=kidsOf(id).length,sp=spouses(p).length;
+ modal(`<h3>${esc(pname(p))}</h3><p>اثر: ${kids} بچوں سے والد/والدہ کا تعلق اور ${sp} شریکِ حیات کا تعلق متاثر ہوگا۔</p><div class="acts">${p.archived?'':'<button class="btn pri" id="d1">📦 غیر فعال کریں (محفوظ رہے گا، گنتی میں نہیں آئے گا)</button>'}${can('delete')?'<button class="btn bad" id="d2">🗑 مستقل حذف کریں</button>':''}<button class="btn" id="d3">منسوخ</button></div>`);
+ $('#d3').onclick=closeModal;
+ if($('#d1'))$('#d1').onclick=()=>{closeModal();put('persons',{...p,archived:true,updated:nowISO()});logA('غیر فعال',pname(p),id);toast('غیر فعال کر دیا');location.hash='#/persons'};
+ if($('#d2'))$('#d2').onclick=async()=>{closeModal();if(!await confirmBox('یہ ریکارڈ، اس کی تصاویر اور تعلقات مستقل ختم ہو جائیں گے۔ واپسی ممکن نہیں۔ پکا؟','مستقل حذف'))return;
+  P().forEach(o=>{let ch=false,n={...o};['fatherId','motherId'].forEach(k=>{if(o[k]===id){n[k]=null;ch=true}});if((o.spouseIds||[]).includes(id)){n.spouseIds=o.spouseIds.filter(x=>x!==id);ch=true}if(ch){n.updated=nowISO();put('persons',n)}});
+  ['families','houses'].forEach(s=>Object.values(D[s]).forEach(x=>{if(x.headId===id)put(s,{...x,headId:null})}));
+  Object.values(D.photos).filter(x=>x.ot==='person'&&x.oid===id).forEach(x=>{del('photos',x.id);wr('photoData',o=>o.delete(x.id))});
+  del('persons',id);logA('مستقل حذف',pname(p)+' ('+p.code+')');toast('حذف ہو گیا');location.hash='#/persons'}}
+
+/* ================= قوم، خاندان، شاخ، علاقہ، گھر، شعبہ ================= */
+function entListPage(st){if(!E[st])return notFound();const c=E[st];
+ view(ph(c.ic+' '+c.many,`<button class="btn" data-act="ex-ent" data-st="${st}">⬇️ CSV</button>${can('manage')?`<button class="btn pri" data-act="ent-new" data-st="${st}">＋ نیا</button>`:''}`)+`<div class="card"><div class="bar"><input id="eq" placeholder="🔍 تلاش" data-st="${st}"><select id="es"><option value="name">نام کے مطابق</option><option value="cnt">افراد کی تعداد کے مطابق</option></select></div></div><div id="elist"></div>`);fillEnt(st)}
+function fillEnt(st){const q=norm($('#eq').value),srt=$('#es').value;let L=Object.values(D[st]).map(x=>({x,l:elabel(st,x),n:members(st,x.id).length})).filter(o=>norm(o.l).includes(q));
+ L.sort(srt==='cnt'?(a,b)=>b.n-a.n||a.l.localeCompare(b.l,'ur'):(a,b)=>a.l.localeCompare(b.l,'ur'));
+ $('#elist').innerHTML=`<p class="mu">کل: <b>${L.length}</b></p><div class="list">${L.length?L.map(o=>{const x=o.x,ex=st==='places'?`<small>${esc(x.type||'')}${x.parentId?' · '+esc(placePath(x.parentId)):''}</small>`:st==='families'&&D.persons[x.headId]?`<small>سربراہ: ${esc(pname(D.persons[x.headId]))}</small>`:st==='houses'&&x.address?`<small>${esc(x.address)}</small>`:'';return`<a class="row" href="#/e/${st}/${esc(x.id)}"><div><b>${esc(st==='places'?x.name:o.l)}</b>${ex}</div><span class="tag">${o.n} افراد</span></a>`}).join(''):empty('کوئی ریکارڈ نہیں')}</div>`}
+function entPage(st,id){const x=D[st]&&D[st][id];if(!x)return notFound();const c=E[st],M=members(st,id).sort(byName);
+ const rel=[],uq=f=>[...new Set(M.map(f).filter(Boolean))];
+ const addR=(t,s,ids)=>{if(ids.length)rel.push(`<div><b>${t}</b><div>${ids.map(i=>elink(s,i)).join('')}</div></div>`)};
+ if(st!=='qaums')addR('قومیں / برادریاں','qaums',uq(p=>p.qaumId));if(st!=='families')addR('خاندان','families',uq(p=>p.familyId));if(st==='families')addR('شاخیں','branches',uq(p=>p.branchId));
+ if(st!=='houses')addR('گھر','houses',uq(p=>p.houseId));if(st!=='places')addR('بستیاں / علاقے','places',uq(p=>p.curPlaceId||p.permPlaceId));if(st!=='fields')addR('شعبہ جات','fields',[...new Set(M.flatMap(p=>p.fieldIds||[]))]);
+ const info=[];if(st==='places'){info.push('قسم: '+esc(x.type||''));if(x.parentId)info.push('مقام: '+esc(placePath(x.parentId)));const sp=Object.values(D.places).filter(y=>y.parentId===id);if(sp.length)rel.unshift(`<div><b>ذیلی علاقے</b><div>${sp.map(y=>elink('places',y.id)).join('')}</div></div>`)}
+ if(st==='families'){if(D.persons[x.headId])info.push('سربراہ: '+chip(D.persons[x.headId],'سربراہ'));if(x.qaumId)info.push('قوم: '+elink('qaums',x.qaumId));const hs=Object.values(D.houses).filter(h=>h.familyId===id);if(hs.length)rel.push(`<div><b>خاندان کے گھر</b><div>${hs.map(h=>elink('houses',h.id)).join('')}</div></div>`);const bs=Object.values(D.branches).filter(b=>b.familyId===id);if(bs.length)rel.unshift(`<div><b>شاخیں</b><div>${bs.map(b=>elink('branches',b.id)).join('')}</div></div>`)}
+ if(st==='branches'&&x.familyId)info.push('خاندان: '+elink('families',x.familyId));
+ if(st==='houses'){if(D.persons[x.headId])info.push('سربراہ: '+chip(D.persons[x.headId],'سربراہ'));if(x.placeId)info.push('علاقہ: '+elink('places',x.placeId));if(x.familyId)info.push('خاندان: '+elink('families',x.familyId));if(x.qaumId)info.push('قوم: '+elink('qaums',x.qaumId));if(x.address)info.push('پتہ: '+esc(x.address))}
+ const T=[[M.length,'کل افراد']];if(st!=='families')T.push([uq(p=>p.familyId).length,'خاندان']);if(st!=='houses')T.push([uq(p=>p.houseId).length,'گھر']);if(st!=='qaums')T.push([uq(p=>p.qaumId).length,'قومیں']);if(st!=='fields')T.push([new Set(M.flatMap(p=>p.fieldIds||[])).size,'شعبے']);if(st==='places')T.push([Object.values(D.photos).filter(y=>y.ot==='place'&&y.oid===id).length,'تصاویر']);
+ view(ph(c.ic+' '+esc(st==='places'?x.name:elabel(st,x)),`<a class="btn" href="#/list/${st}">↩︎ فہرست</a>${can('manage')?`<button class="btn" data-act="ent-edit" data-st="${st}" data-id="${esc(id)}">✏️ ترمیم</button>`:''}${can('delete')?`<button class="btn bad" data-act="ent-del" data-st="${st}" data-id="${esc(id)}">🗑 حذف</button>`:''}`)+
+ `<div class="card"><div class="grid" style="margin-bottom:8px">${T.map(([n,l])=>`<div class="stat"><b>${n}</b><small>${l}</small></div>`).join('')}</div>${info.map(i=>`<div>${i}</div>`).join('')}${x.note?`<p class="mu">${esc(x.note)}</p>`:''}${rel.length?`<div style="display:grid;gap:8px;margin-top:8px">${rel.join('')}</div>`:''}</div>${st==='places'?galleryHTML('place',id):''}
+ <div class="ph"><h3 style="flex:1">افراد (${M.length})</h3>${M.length?`<button class="btn sm" data-act="ex-sub" data-st="${st}" data-id="${esc(id)}">⬇️ CSV</button>`:''}</div><div class="list">${M.length?M.map(p=>personRow(p)).join(''):empty('اس میں ابھی کوئی فرد نہیں')}</div>`)}
+function entFormHTML(st,x){x=x||{};const s=(n,l,store,v,f)=>fS(n,l,store,v,f);
+ switch(st){case'qaums':return fT('name','قوم / برادری کا نام *',x.name)+fA('note','نوٹ',x.note,2);
+ case'families':return fT('name','خاندان کا نام *',x.name)+pkHTML('headId','خاندان کا سربراہ',x.headId)+s('qaumId','قوم / برادری','qaums',x.qaumId)+fA('note','نوٹ',x.note,2);
+ case'branches':return fT('name','شاخ کا نام *',x.name)+s('familyId','خاندان *','families',x.familyId);
+ case'fields':return fT('name','شعبے کا نام *',x.name);
+ case'houses':return fT('number','گھر / مکان نمبر *',x.number)+pkHTML('headId','گھر کا سربراہ',x.headId)+s('familyId','خاندان','families',x.familyId)+s('qaumId','قوم','qaums',x.qaumId)+s('placeId','بستی / محلہ / علاقہ','places',x.placeId)+fT('address','مکمل پتہ',x.address);
+ case'places':{const bad=x.id?subtree(x.id):new Set();return fT('name','نام *',x.name)+`<label class="fl"><span>قسم</span><select name="type">${PTYPES.map(t=>`<option${(x.type||'گاؤں')===t?' selected':''}>${t}</option>`).join('')}</select></label>`+s('parentId','کس کے اندر (ضلع / تحصیل / شہر وغیرہ)','places',x.parentId,y=>!bad.has(y.id))+fA('note','نوٹ',x.note,2)}}return''}
+let ENTCB=null;
+function openEntForm(st,id,cb,defs,onCancel){const x=id?D[st][id]:(defs||{});ENTCB=cb||null;modal(`<h3>${id?'ترمیم':'نیا'}: ${E[st].one}</h3><form data-form="ent" data-st="${st}" data-id="${id||''}">${entFormHTML(st,x)}<div class="acts"><button class="btn pri">💾 محفوظ</button><button type="button" class="btn" data-act="close">منسوخ</button></div></form>`,()=>{ENTCB=null;onCancel&&onCancel()})}
+function saveEnt(form){const st=form.dataset.st,id=form.dataset.id,g=n=>form.elements[n]?form.elements[n].value.trim():'',rec=id?{...D[st][id]}:{id:uid()};
+ ['name','number','note','address','type'].forEach(n=>{if(form.elements[n])rec[n]=g(n)});['qaumId','familyId','placeId','parentId','headId'].forEach(n=>{if(form.elements[n])rec[n]=g(n)||null});
+ if((st==='houses'?!rec.number:!rec.name))return toast('نام / نمبر ضروری ہے','bad');if(st==='branches'&&!rec.familyId)return toast('پہلے خاندان منتخب کریں','bad');
+ const key=r=>norm(st==='houses'?r.number:r.name)+'|'+(st==='branches'?r.familyId:st==='places'?(r.type||'')+'|'+(r.parentId||''):st==='houses'?r.placeId||'':'');
+ if(Object.values(D[st]).some(r=>r.id!==rec.id&&key(r)===key(rec)))return toast('یہ پہلے سے موجود ہے (ڈپلیکیٹ نہیں بن سکتا)','bad');
+ put(st,rec);logA(id?'ترمیم':'نیا',E[st].one+': '+elabel(st,rec));const cb=ENTCB;ENTCB=null;closeModal();toast('محفوظ ہو گیا ✔');if(cb)cb(rec.id);else route()}
+async function delEnt(st,id){const x=D[st][id];let n=usage(st,id);
+ if(st==='places'&&Object.values(D.places).some(y=>y.parentId===id))return toast('پہلے اس کے ذیلی علاقے ہٹائیں یا منتقل کریں','bad');
+ const bs=st==='families'?Object.values(D.branches).filter(b=>b.familyId===id):[];
+ if(!await confirmBox(`"${esc(elabel(st,x))}" حذف کریں؟${n?`<br>یہ معلومات ${n} ریکارڈز سے ہٹ جائیں گی (افراد حذف نہیں ہوں گے)۔`:''}${bs.length?`<br>اس کی ${bs.length} شاخیں بھی حذف ہوں گی۔`:''}`,'حذف کریں'))return;
+ clearRefs(st,id);bs.forEach(b=>{clearRefs('branches',b.id);del('branches',b.id)});del(st,id);logA('حذف',E[st].one+': '+elabel(st,x));
+ if(st==='places')Object.values(D.photos).filter(p=>p.ot==='place'&&p.oid===id).forEach(p=>{del('photos',p.id);wr('photoData',o=>o.delete(p.id))});toast('حذف ہو گیا');location.hash='#/list/'+st}
+function usage(st,id){let n=0;REFS[st].forEach(([s,k])=>Object.values(D[s]).forEach(r=>{if(r[k]===id)n++}));if(st==='fields')P().forEach(p=>{if((p.fieldIds||[]).includes(id))n++});return n}
+function clearRefs(st,id){REFS[st].forEach(([s,k])=>Object.values(D[s]).forEach(r=>{if(r[k]===id)put(s,{...r,[k]:null,...(s==='persons'?{updated:nowISO()}:{})})}));if(st==='fields')P().forEach(p=>{if((p.fieldIds||[]).includes(id))put('persons',{...p,fieldIds:p.fieldIds.filter(x=>x!==id),updated:nowISO()})})}
+
+/* ================= شجرہ ================= */
+let TV={mode:'down',view:'tree',zoom:1};
+const card=p=>{const a=ageOf(p);return`<a class="nd ${p.gender==='F'?'f':'m'}${p.deathDate?' dead':''}" href="#/person/${esc(p.id)}">${av(p,38)}<b>${esc(pname(p))}</b><small>${a!==null?a+' سال':''}${p.deathDate?' ☆':''}</small></a>`};
+function nextOf(p,mode,path){let ks=mode==='down'?kidsOf(p.id).slice().sort(byDob):[D.persons[p.fatherId],D.persons[p.motherId]].filter(Boolean);return ks.filter(k=>!path.has(k.id))}
+function treeLi(p,mode,d,seen){const path=new Set(seen).add(p.id),ks=nextOf(p,mode,path).reverse(),sp=mode==='down'?spouses(p):[];
+ return`<li><div class="pr">${card(p)}${sp.map(s=>`<span class="mar">⚭</span>${card(s)}`).join('')}</div>${ks.length?`<button class="tg" data-act="tg">${ks.length}</button>`:''}${ks.length&&d<14?`<ul>${ks.map(k=>treeLi(k,mode,d+1,path)).join('')}</ul>`:''}</li>`}
+function listNode(p,mode,d,seen){const path=new Set(seen).add(p.id),ks=nextOf(p,mode,path),sp=mode==='down'?spouses(p):[],h=chip(p,'')+sp.map(s=>' ⚭ '+chip(s,'')).join('');
+ return ks.length&&d<14?`<details open><summary>${h} <small>(${ks.length})</small></summary>${ks.map(k=>listNode(k,mode,d+1,path)).join('')}</details>`:`<div class="leaf">${h}</div>`}
+function defaultRoot(){const A=active();if(!A.length)return null;const memo={},cnt=(p,s)=>{if(memo[p.id]!==undefined)return memo[p.id];if(s.has(p.id))return 0;s.add(p.id);let n=0;kidsOf(p.id).forEach(k=>n+=1+cnt(k,s));s.delete(p.id);return memo[p.id]=n};
+ const roots=A.filter(p=>!(D.persons[p.fatherId]||D.persons[p.motherId]));let best=null,bn=-1;(roots.length?roots:A).forEach(p=>{const n=cnt(p,new Set());if(n>bn){bn=n;best=p}});return best}
+function treePage(id){const root=(id&&D.persons[id])||defaultRoot();if(!root)return view(ph('🌳 خاندانی شجرہ')+empty('ابھی کوئی فرد شامل نہیں۔'));
+ view(`<div class="ph noprint"><h2>🌳 خاندانی شجرہ</h2></div><div class="card noprint"><div class="bar"><div style="flex:2;min-width:200px">${pkHTML('root','کسی کا شجرہ دیکھیں',root.id,'','tree')}</div>
+ <button class="btn${TV.mode==='down'?' pri':''}" data-act="tv" data-k="mode" data-v="down">⬇️ اولاد</button><button class="btn${TV.mode==='up'?' pri':''}" data-act="tv" data-k="mode" data-v="up">⬆️ اجداد</button>
+ <button class="btn${TV.view==='tree'?' pri':''}" data-act="tv" data-k="view" data-v="tree">🌳 شجرہ</button><button class="btn${TV.view==='list'?' pri':''}" data-act="tv" data-k="view" data-v="list">📃 فہرست</button>
+ <button class="btn" data-act="zoom" data-d="0.15">＋</button><button class="btn" data-act="zoom" data-d="-0.15">－</button><button class="btn" data-act="zoom" data-d="0">100%</button>
+ <button class="btn" data-act="expand" data-v="1">سب کھولیں</button><button class="btn" data-act="expand" data-v="0">سب بند کریں</button><button class="btn" data-act="print">🖨 PDF</button></div></div>
+ ${TV.view==='tree'?`<div class="tw" id="tw"><div class="tree" id="tz" style="zoom:${TV.zoom}"><ul>${treeLi(root,TV.mode,0,new Set())}</ul></div></div>`:`<div class="card tl" id="tl">${listNode(root,TV.mode,0,new Set())}</div>`}`);
+ const w=$('#tw');if(w)w.scrollLeft=(w.scrollWidth-w.clientWidth)/2}
+
+/* ================= تقریبات ================= */
+let CAL={y:new Date().getFullYear(),m:new Date().getMonth()};
+function allEvents(){const ev=[],seen=new Set();active().forEach(p=>{
+ if(p.dob&&!p.deathDate)ev.push({t:'b',date:p.dob,title:'سالگرہ: '+pname(p),pid:p.id});
+ if(p.deathDate)ev.push({t:'d',date:p.deathDate,title:'برسی: '+pname(p),pid:p.id});
+ if(p.marriageDate&&!p.deathDate){const s=spouses(p).filter(x=>!x.deathDate),k=[p.id,...s.map(x=>x.id)].sort().join();if(!seen.has(k)){seen.add(k);ev.push({t:'m',date:p.marriageDate,title:'شادی کی سالگرہ: '+[p,...s.slice(0,1)].map(pname).join(' و '),pid:p.id})}}});
+ Object.values(D.events).forEach(e=>ev.push({t:'c',date:e.date,title:e.title,note:e.note,yearly:e.yearly,id:e.id}));return ev.filter(e=>/^\d{4}-\d\d-\d\d$/.test(e.date))}
+function occ(e){const[y,m,d]=e.date.split('-').map(Number),t=new Date();t.setHours(0,0,0,0);let o=new Date(t.getFullYear(),m-1,d);if(e.t==='c'&&!e.yearly){o=new Date(y,m-1,d);return o<t?null:{days:Math.round((o-t)/864e5),n:0,o}}if(o<t)o=new Date(t.getFullYear()+1,m-1,d);return{days:Math.round((o-t)/864e5),n:o.getFullYear()-y,o}}
+function upcoming(n){return allEvents().map(e=>({...e,oc:occ(e)})).filter(e=>e.oc&&e.oc.days<=n).sort((a,b)=>a.oc.days-b.oc.days)}
+const EI={b:'🎂',m:'💍',d:'🕊',c:'📌'};
+const evRow=e=>`<${e.pid?`a href="#/person/${esc(e.pid)}"`:'div'} class="row"><span style="font-size:1.4rem">${EI[e.t]}</span><div><b>${esc(e.title)}</b><small>${fmtDate(e.oc.o.getFullYear()+'-'+String(e.oc.o.getMonth()+1).padStart(2,'0')+'-'+String(e.oc.o.getDate()).padStart(2,'0'))}${e.oc.n?` · ${e.oc.n} سال`:''}${e.note?' · '+esc(e.note):''}</small></div><span class="tag">${e.oc.days===0?'آج':e.oc.days+' دن'}</span>${e.id&&can('manage')?`<button class="btn sm bad" data-act="ev-del" data-id="${esc(e.id)}">✕</button>`:''}</${e.pid?'a':'div'}>`;
+function eventsPage(){const first=new Date(CAL.y,CAL.m,1).getDay(),dim=new Date(CAL.y,CAL.m+1,0).getDate(),now=new Date(),all=allEvents(),byDay={};
+ all.forEach(e=>{const[y,m,d]=e.date.split('-').map(Number);if(m-1===CAL.m&&(e.t!=='c'||e.yearly||y===CAL.y))(byDay[d]||(byDay[d]=[])).push(e)});
+ let cells=['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ'].map(x=>`<div class="h">${x}</div>`).join('');for(let i=0;i<first;i++)cells+='<div style="visibility:hidden"></div>';
+ for(let d=1;d<=dim;d++){const L=byDay[d]||[];cells+=`<div class="${now.getFullYear()===CAL.y&&now.getMonth()===CAL.m&&now.getDate()===d?'t':''}">${d}<br>${L.slice(0,3).map(()=>'<i></i>').join('')}</div>`}
+ const monthList=Object.keys(byDay).map(Number).sort((a,b)=>a-b).flatMap(d=>byDay[d].map(e=>`<div class="row"><span>${EI[e.t]}</span><div><b>${d} ${MONTHS[CAL.m]}</b> — ${esc(e.title)}</div></div>`));
+ view(ph('🎉 خاندانی تقریبات',can('manage')?'<button class="btn pri" data-act="ev-new">＋ نئی تقریب / یادگار دن</button>':'')+`<div class="card"><div class="bar"><button class="btn" data-act="cal" data-d="-1">▶︎</button><b style="flex:1;text-align:center">${MONTHS[CAL.m]} ${CAL.y}</b><button class="btn" data-act="cal" data-d="1">◀︎</button></div><div class="cal" style="margin-top:8px">${cells}</div><div class="list" style="margin-top:8px">${monthList.join('')||empty('اس مہینے میں کوئی تقریب نہیں')}</div></div>
+ <h3>آنے والی تقریبات (اگلے 90 دن)</h3><div class="list">${upcoming(90).map(evRow).join('')||empty('کوئی تقریب نہیں۔ سالگرہ، شادی، وفات کی تاریخیں پروفائل سے خود آتی ہیں۔')}</div>`)}
+
+/* ================= تاریخ، ترتیبات ================= */
+function logPage(){const L=Object.values(D.log).sort((a,b)=>b.ts.localeCompare(a.ts)).slice(0,400);view(ph('🕘 تبدیلیوں کی تاریخ')+`<div class="list">${L.map(l=>`<div class="row"><div><b>${esc(l.action)}</b> — ${esc(l.desc)}<small>${fmtTS(l.ts)} · ${esc(l.user)}</small></div>${l.pid&&D.persons[l.pid]?`<a class="btn sm" href="#/person/${esc(l.pid)}">پروفائل</a>`:''}</div>`).join('')||empty('ابھی کوئی ریکارڈ نہیں')}</div>`)}
+function dupHTML(){if(!(cur.admin||can('delete')))return'';const g={};active().forEach(p=>{const n=norm(p.nameUr||p.nameEn);if(!n)return;[p.fatherId?'f'+p.fatherId:'',p.dob?'d'+p.dob:''].filter(Boolean).forEach(k=>(g[n+'|'+k]=g[n+'|'+k]||[]).push(p))});
+ const seen=new Set(),L=Object.values(g).filter(a=>a.length>1).filter(a=>{const k=a.map(x=>x.id).sort().join();if(seen.has(k))return false;seen.add(k);return true});
+ return`<div class="card"><h3>🔍 ممکنہ ڈپلیکیٹ پروفائلز</h3>${L.length?L.map(a=>`<div>${a.map(p=>chip(p,p.code)).join(' = ')}</div>`).join('')+'<p class="mu">ایک ہی نام اور ایک ہی والد/تاریخِ پیدائش۔ اگر ایک ہی شخص ہو تو ایک پروفائل کو "غیر فعال/حذف" کریں۔</p>':'<p class="mu">کوئی ڈپلیکیٹ نہیں ملا ✔</p>'}</div>`}
+async function settingsPage(){const adm=cur.admin;let est='';try{const e=await navigator.storage.estimate();est=`استعمال: ${(e.usage/1048576).toFixed(1)} MB`}catch(_){}
+ view(ph('⚙️ ترتیبات')+`<div class="card"><h3>👤 میرا اکاؤنٹ: ${esc(cur.name)}</h3><div class="acts"><button class="btn" data-act="chpin">PIN تبدیل کریں</button><button class="btn" data-act="logout">لاگ آؤٹ</button></div></div>
+ ${cur.super?`<div class="card"><div class="ph"><h3 style="flex:1">👑 صارفین اور ایڈمن کنٹرول</h3><button class="btn sm pri" data-act="user-new">＋ نیا صارف</button></div>${Object.values(D.users).map(u=>`<div class="row"><div><b>${esc(u.name)}</b>${u.super?'<em class="tag">👑 سپر ایڈمن</em>':u.admin?'<em class="tag">ایڈمن</em>':''}<small>${u.admin?'تمام اختیارات (ڈیٹا کے)':'دیکھنا'+(u.perms||[]).map(k=>' · '+PERMS[k]).join('')}${(u.familyIds||[]).length?' · نجی ڈیٹا: '+u.familyIds.length+' خاندان':''}</small></div>${u.super?'':`<button class="btn sm${u.admin?'':' pri'}" data-act="user-adm" data-id="${esc(u.id)}">${u.admin?'ایڈمن ہٹائیں':'ایڈمن بنائیں'}</button>`}${u.admin&&!u.super?`<button class="btn sm" data-act="user-super" data-id="${esc(u.id)}">👑 سپر بنائیں</button>`:''}<button class="btn sm" data-act="user-edit" data-id="${esc(u.id)}">ترمیم</button>${u.id!==cur.id&&!u.super?`<button class="btn sm bad" data-act="user-del" data-id="${esc(u.id)}">حذف</button>`:''}</div>`).join('')}</div>`:''}
+ <div class="card"><h3>💾 بیک اپ اور برآمد</h3><div class="acts">${adm?'<button class="btn pri" data-act="backup">⬇️ مکمل بیک اپ (تصاویر سمیت)</button>'+(cur.super?'<button class="btn" data-act="restore">⬆️ بیک اپ سے بحال کریں</button>':'')+'<button class="btn" data-act="share">📤 دوسروں کے لیے (صرف دیکھنے والی) فائل</button>':''}<button class="btn" data-act="ex-all">افراد کی فہرست (CSV)</button><button class="btn" data-act="ex-ent" data-st="families">خاندانوں کی فہرست</button><button class="btn" data-act="ex-mem" data-st="qaums">قوم کے افراد</button><button class="btn" data-act="ex-mem" data-st="places">بستی کے افراد</button><button class="btn" data-act="ex-mem" data-st="fields">شعبہ جات کے افراد</button><a class="btn" href="#/tree" >فیملی ٹری PDF (شجرہ کھول کر 🖨 دبائیں)</a></div><p class="mu">${est}۔ ڈیٹا اسی براؤزر/ڈیوائس میں محفوظ ہے۔ باقاعدگی سے بیک اپ لیں اور فائل محفوظ جگہ رکھیں۔</p></div>
+${dupHTML()}<div class="card"><h3>ℹ️ اہم نوٹ</h3><div class="acts"><button class="btn" data-act="upd">🔄 اپڈیٹ جانچیں</button></div><p class="mu">ورژن 1.4 — اپڈیٹ سے آپ کا ڈیٹا نہیں مٹتا۔</p><p class="mu">یہ ایپ بغیر سرور کے چلتی ہے، اس لیے ڈیٹا ہر ڈیوائس پر الگ ہوتا ہے۔ دو فونز کے درمیان ڈیٹا بیک اپ فائل کے ذریعے منتقل کریں۔ PIN صرف ڈیوائس پر ایک بنیادی لاک ہے، بینک جیسی حفاظت نہیں۔ رئیل ٹائم مشترکہ ڈیٹا کے لیے بعد میں Firebase/Supabase جوڑا جا سکتا ہے۔</p></div>`)}
+async function doShare(){modal(`<h3>📤 دوسروں کے لیے فائل</h3><p class="mu">یہ فائل لینے والا صرف دیکھ سکے گا، ایڈمن نہیں بنے گا اور آپ کا PIN اس میں نہیں جاتا۔</p><label class="ck"><input type="checkbox" id="sh1" checked> نجی فون نمبر اور پتے ہٹا دیں</label><br><label class="ck"><input type="checkbox" id="sh2" checked> تصاویر شامل کریں (فائل بڑی ہو سکتی ہے)</label><div class="acts"><button class="btn pri" id="shgo">فائل بنائیں</button><button class="btn" data-act="close">منسوخ</button></div>`);
+ $('#shgo').onclick=async()=>{const strip=$('#sh1').checked,ph=$('#sh2').checked;closeModal();const data={};STORES.forEach(s=>data[s]=Object.values(D[s]));data.users=[{id:'guest',name:'مہمان',pin:'',admin:false,perms:[],familyIds:[]}];data.log=[];
+  if(strip)data.persons=data.persons.map(p=>({...p,mobile:'',whatsapp:'',email:'',social:'',addrCur:'',addrPerm:'',addrOld:''}));
+  let pd=[];if(ph)pd=await rq(os('photoData').getAll());else{data.photos=[];data.persons=data.persons.map(p=>({...p,photoId:null}))}
+  download('raagheer-shajra-share-'+todayStr()+'.json',JSON.stringify({app:'ragheer-shajra',v:1,mode:'share',exported:nowISO(),data,photoData:pd}),'application/json');toast('فائل تیار ✔ — اسے واٹس ایپ وغیرہ سے بھیجیں')}}
+async function doBackup(){const data={};STORES.forEach(s=>data[s]=Object.values(D[s]));const pd=await rq(os('photoData').getAll());download('raagheer-shajra-backup-'+todayStr()+'.json',JSON.stringify({app:'ragheer-shajra',v:1,exported:nowISO(),data,photoData:pd}),'application/json');put('meta',{...D.meta.cfg,lastBackup:nowISO()});toast('بیک اپ فائل تیار ✔')}
+function doRestore(){if(cur&&!cur.super)return toast('بحالی صرف سپر ایڈمن کر سکتا ہے','bad');const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());if(j.app!=='ragheer-shajra'||!j.data)throw 0;
+ const okid=x=>x&&/^[\w-]+$/.test(String(x.id));for(const s of STORES)if(!(j.data[s]||[]).every(okid))throw 0;if(!(j.photoData||[]).every(okid))throw 0;
+ if(!await confirmBox(`موجودہ تمام ڈیٹا مٹا کر اس بیک اپ سے بدل دیا جائے گا (${(j.data.persons||[]).length} افراد)۔ پکا؟`,'ہاں، بحال کریں'))return;
+ const names=[...STORES,'photoData'],t=idb.transaction(names,'readwrite');names.forEach(s=>t.objectStore(s).clear());STORES.forEach(s=>(j.data[s]||[]).forEach(x=>t.objectStore(s).put(x)));(j.photoData||[]).forEach(x=>t.objectStore('photoData').put(x));
+ t.oncomplete=()=>{j.mode==='share'?sessionStorage.setItem('rs_u','guest'):sessionStorage.removeItem('rs_u');toast('بحالی مکمل ✔');setTimeout(()=>location.reload(),600)};t.onerror=()=>toast('بحالی ناکام','bad')}catch(e){toast('یہ درست بیک اپ فائل نہیں','bad')}};i.click()}
+function userForm(id){const u=id?D.users[id]:{perms:['add','edit','photos'],familyIds:[]};
+ modal(`<h3>${id?'صارف میں ترمیم':'نیا صارف'}</h3><form data-form="user" data-id="${id||''}">${fT('name','نام',u.name||'','text','required')}${fT('pin','PIN (کم از کم 4 ہندسے)'+(id?' — خالی چھوڑیں تو تبدیل نہ ہو':''),'','password',id?'':'required')}${u.super?'<p class="mu">👑 سپر ایڈمن — تمام اختیارات</p>':`<label class="ck"><input type="checkbox" name="admin"${u.admin?' checked':''}> ایڈمن (ڈیٹا کے تمام اختیارات؛ صارفین کا کنٹرول صرف سپر ایڈمن کے پاس)</label>`}<div class="fl"><span>اجازتیں (دیکھنے کا اختیار سب کو ہے)</span>${Object.entries(PERMS).map(([k,l])=>`<label class="ck"><input type="checkbox" name="perm" value="${k}"${(u.perms||[]).includes(k)?' checked':''}> ${l}</label>`).join('<br>')}</div><label class="fl"><span>نجی معلومات صرف ان خاندانوں کی (کچھ نہ چنیں = سب)</span><select name="fam" multiple size="5">${Object.values(D.families).sort(byName).map(f=>`<option value="${esc(f.id)}"${(u.familyIds||[]).includes(f.id)?' selected':''}>${esc(f.name)}</option>`).join('')}</select></label><div class="acts"><button class="btn pri">💾 محفوظ</button><button type="button" class="btn" data-act="close">منسوخ</button></div></form>`)}
+
+/* ================= لاگ اِن ================= */
+function authScreen(){const first=!Object.keys(D.users).length;$('#app').innerHTML=`<div class="auth"><h2 style="text-align:center">🌳 راغیر شجرہ</h2>${first?`<p class="mu">پہلی بار: منتظم (Admin) اکاؤنٹ بنائیں۔</p><form data-form="setup">${fT('name','آپ کا نام','','text','required')}${fT('pin','PIN (کم از کم 4 ہندسے)','','password','required inputmode="numeric"')}${fT('pin2','PIN دوبارہ','','password','required inputmode="numeric"')}<div class="acts"><button class="btn pri" style="width:100%">شروع کریں</button></div></form><hr><p class="mu" style="text-align:center">کسی نے آپ کو راغیر شجرہ کی فائل بھیجی ہے؟<br><button class="btn" data-act="restore" style="margin-top:6px">📂 فائل سے ڈیٹا لیں (صرف دیکھنے کے لیے)</button></p>`:`<form data-form="login"><label class="fl"><span>صارف</span><select name="uid">${Object.values(D.users).map(u=>`<option value="${esc(u.id)}">${esc(u.name)}</option>`).join('')}</select></label>${fT('pin','PIN (مہمان کے لیے خالی چھوڑیں)','','password','inputmode="numeric"')}<div class="acts"><button class="btn pri" style="width:100%">داخل ہوں</button></div></form><p class="mu" style="text-align:center"><a href="#" data-act="restore" style="text-decoration:underline">فائل سے ڈیٹا لیں / بیک اپ بحال کریں</a></p>`}</div>`}
+function startApp(u){cur=u;sessionStorage.setItem('rs_u',u.id);shell();if(!location.hash)location.hash='#/dash';route();navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}
+
+/* ================= واقعات ================= */
+function kidOpts(form,curv,touched){const L=[['','— کوئی نہیں / نامعلوم —']];$$('#spbox .pk',form).forEach(b=>{const h=$('input[type=hidden]',b).value,t=$('.pk-in',b).value;if(h)L.push([h,t])});return L.map(([v,t],i)=>`<option value="${esc(v)}"${(touched?curv===v:i===1)?' selected':''}>${esc(t)}</option>`).join('')}
+const A={
+ 'kid-add':b=>{const f=b.closest('form'),r=document.createElement('div');r.className='kid card';r.innerHTML=`<div class="fgrid"><input data-k="name" placeholder="بچے کا نام"><select data-k="gender"><option value="M">بیٹا</option><option value="F">بیٹی</option></select><input data-k="dob" type="date" title="تاریخِ پیدائش"><label class="fl"><span>دوسرے والد/والدہ</span><select data-k="other">${kidOpts(f)}</select></label></div><button type="button" class="btn sm bad" data-act="kid-rm">✕ ہٹائیں</button>`;$('#krows',f).appendChild(r)},
+ 'kid-rm':b=>b.closest('.kid,.exk').remove(),
+ 'kid-ex':b=>$('#krows',b.closest('form')).insertAdjacentHTML('beforeend',`<div class="exk card">${pkHTML('kidEx','موجودہ فرد جو اس کا بچہ ہے','')}<button type="button" class="btn sm bad" data-act="kid-rm">✕ ہٹائیں</button></div>`),
+ menu:()=>$('#nav').classList.toggle('open'),
+ close:()=>{const c=closeModal();c&&c()},
+ logout:()=>{sessionStorage.removeItem('rs_u');cur=null;authScreen()},
+ more:()=>{PN+=200;fillList()},
+ 'ex-list':()=>exportPersons(filtered(),'افراد'),'ex-all':()=>exportPersons(active().sort(byName),'تمام-افراد'),
+ 'ex-ent':b=>{const st=b.dataset.st;csv([[E[st].one,'کل افراد']].concat(Object.values(D[st]).map(x=>[elabel(st,x),members(st,x.id).length])),E[st].many)},
+ 'ex-sub':b=>{const st=b.dataset.st,x=D[st][b.dataset.id];exportPersons(members(st,x.id).sort(byName),elabel(st,x))},
+ 'ex-mem':b=>exportEntity(b.dataset.st,E[b.dataset.st].many+'-افراد'),
+ print:()=>NATIVE()?toast('PDF کے لیے شجرہ کو Chrome براؤزر میں کھول کر 🖨 دبائیں','bad'):window.print(),
+ upd:async()=>{try{const r=await navigator.serviceWorker.getRegistration();r&&await r.update();for(const k of await caches.keys())await caches.delete(k)}catch(e){}toast('اپڈیٹ جانچ رہا ہوں… (ڈیٹا محفوظ ہے)');setTimeout(()=>location.reload(),900)},
+ tg:b=>b.closest('li').classList.toggle('col'),
+ tv:b=>{TV[b.dataset.k]=b.dataset.v;route()},
+ zoom:b=>{const d=+b.dataset.d;TV.zoom=d===0?1:Math.min(2,Math.max(.3,TV.zoom+d));const z=$('#tz');if(z)z.style.zoom=TV.zoom},
+ expand:b=>{const v=b.dataset.v==='1';$$('#tz li').forEach(l=>l.classList.toggle('col',!v));$$('#tl details').forEach(d=>d.open=v)},
+ 'pk-clear':b=>{const x=b.closest('.pk');$('.pk-in',x).value='';$('input[type=hidden]',x).value='';$('.pk-list',x).innerHTML=''},
+ 'sp-add':b=>b.insertAdjacentHTML('beforebegin',pkHTML('spouse','','','','',can('add'))),
+ 'fld-new':()=>openEntForm('fields',null,id=>{$('#fbox').insertAdjacentHTML('beforeend',`<label class="ck"><input type="checkbox" name="fieldId" value="${id}" checked> ${esc(D.fields[id].name)}</label>`)}),
+ 'ent-new':b=>openEntForm(b.dataset.st),'ent-edit':b=>openEntForm(b.dataset.st,b.dataset.id),'ent-del':b=>delEnt(b.dataset.st,b.dataset.id),
+ 'del-p':b=>deletePerson(b.dataset.id),
+ 'restore-p':()=>{const id=location.hash.split('/')[2].split('?')[0],p=D.persons[id];put('persons',{...p,archived:false,updated:nowISO()});logA('بحال',pname(p),id);route()},
+ 'ph-add':b=>filePick(true,async f=>{await addPhotos(f,b.dataset.ot,b.dataset.oid);route()}),
+ 'ph-view':async b=>{const x=D.photos[b.dataset.id];if(!x)return;modal('<p class="empty">لوڈ ہو رہی ہے…</p>');const data=await getPD(x.id),own=x.ot==='person'?D.persons[x.oid]:null;
+  modal(`<img class="big" src="${data||x.thumb}" alt=""><div class="mu" style="text-align:center">${esc(x.desc||'')} ${fmtDate(x.date)}</div><div class="acts" style="justify-content:center">${can('photos')?`<button class="btn sm" data-act="ph-edit" data-id="${x.id}">✏️ تفصیل / تاریخ</button><button class="btn sm" data-act="ph-rep" data-id="${x.id}">🔁 تبدیل</button>${own&&own.photoId!==x.id?`<button class="btn sm" data-act="ph-main" data-id="${x.id}">⭐ مرکزی بنائیں</button>`:''}`:''}${can('delete')?`<button class="btn sm bad" data-act="ph-del" data-id="${x.id}">🗑 حذف</button>`:''}<button class="btn sm" data-act="close">بند</button></div>`)},
+ 'ph-main':b=>{const x=D.photos[b.dataset.id],p=D.persons[x.oid];put('persons',{...p,photoId:x.id,updated:nowISO()});closeModal();route()},
+ 'ph-rep':b=>filePick(false,async f=>{try{const img=await loadImg(f[0]),x=D.photos[b.dataset.id];putPD(x.id,scaled(img,1400,.82));put('photos',{...x,thumb:scaled(img,260,.75)});logA('تصویر تبدیل','',x.ot==='person'?x.oid:null);closeModal();toast('تبدیل ہو گئی');route()}catch(e){toast('تصویر نہیں کھل سکی','bad')}}),
+ 'ph-edit':async b=>{const x=D.photos[b.dataset.id];modal(`<form data-form="photo" data-id="${x.id}">${fT('desc','تفصیل',x.desc)}${fT('date','تاریخ',x.date,'date')}<div class="acts"><button class="btn pri">محفوظ</button><button type="button" class="btn" data-act="close">منسوخ</button></div></form>`)},
+ 'ph-del':async b=>{const x=D.photos[b.dataset.id];if(!await confirmBox('یہ تصویر مستقل حذف کریں؟','حذف کریں'))return;del('photos',x.id);wr('photoData',o=>o.delete(x.id));if(x.ot==='person'&&D.persons[x.oid]&&D.persons[x.oid].photoId===x.id){const nx=Object.values(D.photos).find(y=>y.ot==='person'&&y.oid===x.oid);put('persons',{...D.persons[x.oid],photoId:nx?nx.id:null})}logA('تصویر حذف','',x.ot==='person'?x.oid:null);toast('حذف ہو گئی');route()},
+ 'ev-new':()=>modal(`<h3>نئی تقریب / یادگار دن</h3><form data-form="event">${fT('title','عنوان','','text','required')}${fT('date','تاریخ','','date','required')}${fT('note','نوٹ','')}<label class="ck"><input type="checkbox" name="yearly" checked> ہر سال دہرائیں</label><div class="acts"><button class="btn pri">محفوظ</button><button type="button" class="btn" data-act="close">منسوخ</button></div></form>`),
+ 'ev-del':async b=>{if(await confirmBox('یہ تقریب حذف کریں؟','حذف')){del('events',b.dataset.id);route()}},
+ cal:b=>{CAL.m+=+b.dataset.d;if(CAL.m<0){CAL.m=11;CAL.y--}if(CAL.m>11){CAL.m=0;CAL.y++}eventsPage()},
+ backup:doBackup,restore:doRestore,share:doShare,
+ chpin:async()=>{const p=await askBox('نیا PIN (کم از کم 4)','','password');if(!p)return;if(p.length<4)return toast('PIN چھوٹا ہے','bad');put('users',{...cur,pin:await hash(p)});cur=D.users[cur.id];toast('PIN تبدیل ہو گیا')},
+ 'user-new':()=>cur.super&&userForm(),'user-edit':b=>cur.super&&userForm(b.dataset.id),
+ 'user-adm':b=>{if(!cur.super)return;const u=D.users[b.dataset.id];if(!u||u.super)return;const on=!u.admin;put('users',{...u,admin:on});logA(on?'ایڈمن دیا':'ایڈمن ہٹایا',u.name);toast(on?'✔ '+u.name+' اب ایڈمن ہے':'✔ '+u.name+' کا ایڈمن ہٹا دیا');route()},
+ 'user-super':async b=>{if(!cur.super)return;const u=D.users[b.dataset.id];if(!u||!await confirmBox(`"${esc(u.name)}" کو سپر ایڈمن بنائیں؟ آپ عام ایڈمن بن جائیں گے اور صارفین کا کنٹرول آپ کے پاس نہیں رہے گا۔`,'ہاں، منتقل کریں'))return;put('users',{...cur,super:false});put('users',{...u,super:true,admin:true});cur=D.users[cur.id];logA('سپر ایڈمن منتقل',u.name);route()},
+ 'user-del':async b=>{const u=D.users[b.dataset.id];if(!cur.super||u.super||u.id===cur.id)return;if(await confirmBox(`صارف "${esc(u.name)}" حذف کریں؟`,'حذف')){del('users',u.id);route()}}
+};
+document.addEventListener('click',e=>{const ni=e.target.closest('.pk-i[data-new]');if(ni){const box=ni.closest('.pk');$('.pk-in',box).value=ni.dataset.new;$('input[type=hidden]',box).value='new:'+ni.dataset.new;$('.pk-list',box).innerHTML='';return}
+ const pi=e.target.closest('.pk-i[data-id]');
+ if(pi){const box=pi.closest('.pk'),p=D.persons[pi.dataset.id];if(box.dataset.nav==='tree'){location.hash='#/tree/'+p.id;return}
+  $('.pk-in',box).value=pname(p);$('input[type=hidden]',box).value=p.id;$('.pk-list',box).innerHTML='';
+  const f=box.closest('form');if(f&&f.dataset.form==='person'&&f.dataset.id==='new'){const nm=$('input[type=hidden]',box).name;if(nm==='fatherId'||nm==='motherId')['familyId','qaumId','branchId','houseId','curPlaceId','permPlaceId'].forEach(k=>{const s=f.elements[k];if(s&&!s.value&&p[k]){if(k==='familyId'){s.value=p[k];rebuildBranch(f,p.branchId)}else if(k!=='branchId')s.value=p[k];else if(!f.elements.branchId.value)f.elements.branchId.value=p[k]}})}return}
+ if(!e.target.closest('.pk'))$$('.pk-list').forEach(x=>x.innerHTML='');
+ const b=e.target.closest('[data-act]');if(b&&A[b.dataset.act]){if(b.tagName==='A'&&b.getAttribute('href')==='#')e.preventDefault();A[b.dataset.act](b,e)}
+ else if(e.target.id==='modal'){const c=closeModal();c&&c()}});
+function rebuildBranch(f,val){const b=f.elements.branchId,fam=f.elements.familyId.value;b.innerHTML=entOpts('branches',val||'',fam?x=>x.familyId===fam:null)}
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.classList.contains('pk-in')){const box=t.closest('.pk');$('input[type=hidden]',box).value='';const q=norm(t.value),L=$('.pk-list',box);if(!q){L.innerHTML='';return}const self=t.closest('form')&&t.closest('form').dataset.id,g=box.dataset.g;
+  const r=active().filter(p=>p.id!==self&&(!g||!p.gender||p.gender===g)&&hay0(p).includes(q)).slice(0,8);const nwi=box.dataset.new==='1'?`<div class="pk-i" data-new="${esc(t.value.trim())}">➕ نیا بنائیں: <b>${esc(t.value.trim())}</b></div>`:'';L.innerHTML=(r.map(p=>`<div class="pk-i" data-id="${esc(p.id)}">${av(p,28)}<span>${esc(pname(p))} <small>${esc(sub(p))}</small></span></div>`).join('')+nwi)||'<div class="pk-i mu">کوئی نہیں ملا</div>'}
+ else if(t.dataset.pf){PS[t.dataset.pf]=t.value;PN=200;fillList()}
+ else if(t.id==='eq')fillEnt(t.dataset.st);
+ else if(t.name==='nameUr'&&t.closest('form[data-form=person]')){const q=norm(t.value),self=t.closest('form').dataset.id,h=$('#duphint');const r=q.length<2?[]:active().filter(p=>p.id!==self&&hay0(p).includes(q)).slice(0,4);h.innerHTML=r.length?'⚠️ ملتے جلتے موجود افراد: '+r.map(p=>`<a class="chip t" target="_blank" href="#/person/${esc(p.id)}">${esc(pname(p))} <small>${esc(sub(p))}</small></a>`).join(''):''}});
+document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('select[data-k=other]')){const v=t.value;t.innerHTML=kidOpts(t.closest('form'),v,t.dataset.t==='1');}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.matches&&t.matches('select[data-k=other]'))t.dataset.t='1';
+ else if(t.id==='es')fillEnt($('#eq').dataset.st);
+ else if(t.dataset.pf){PS[t.dataset.pf]=t.value;PN=200;fillList()}
+ else if(t.tagName==='SELECT'&&t.value==='__new'){const st=t.dataset.st,f=t.closest('form'),defs={};
+  if(st==='branches'){const fam=f.elements.familyId&&f.elements.familyId.value;if(!fam){t.value='';return toast('پہلے خاندان منتخب کریں','bad')}defs.familyId=fam}
+  openEntForm(st,null,id=>{$$(`select[data-st="${st}"]`,f).forEach(s=>{const v=s===t?id:s.value;s.innerHTML=entOpts(st,v,st==='branches'&&f.elements.familyId&&f.elements.familyId.value?x=>x.familyId===f.elements.familyId.value:null)})},defs,()=>{t.value=''})}
+ else if(t.name==='familyId'&&t.closest('form[data-form=person]'))rebuildBranch(t.closest('form'),'')});
+document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();
+ if(k==='person')return savePerson(f);if(k==='ent')return saveEnt(f);
+ if(k==='setup'){const n=f.elements.name.value.trim(),p=f.elements.pin.value;if(p.length<4)return toast('PIN کم از کم 4 ہندسے','bad');if(p!==f.elements.pin2.value)return toast('PIN مماثل نہیں','bad');const u=put('users',{id:uid(),name:n,pin:await hash(p),admin:true,super:true,perms:Object.keys(PERMS),familyIds:[]});return startApp(u)}
+ if(k==='login'){const u=D.users[f.elements.uid.value];if(u&&(u.pin===await hash(f.elements.pin.value)||(u.pin===''&&!f.elements.pin.value)))return startApp(u);return toast('PIN درست نہیں','bad')}
+ if(k==='photo'){const x=D.photos[f.dataset.id];put('photos',{...x,desc:f.elements.desc.value.trim(),date:f.elements.date.value});closeModal();route();return}
+ if(k==='event'){put('events',{id:uid(),title:f.elements.title.value.trim(),date:f.elements.date.value,note:f.elements.note.value.trim(),yearly:f.elements.yearly.checked});closeModal();return route()}
+ if(k==='user'){if(!cur.super)return;const id=f.dataset.id,old=id?D.users[id]:null,pin=f.elements.pin.value;if(pin&&pin.length<4)return toast('PIN کم از کم 4 ہندسے','bad');
+  const adm=!!((old&&old.super)||(f.elements.admin&&f.elements.admin.checked));
+  const u={...(old||{id:uid()}),name:f.elements.name.value.trim(),admin:adm,perms:$$('input[name=perm]:checked',f).map(x=>x.value),familyIds:[...f.elements.fam.selectedOptions].map(o=>o.value)};if(pin)u.pin=await hash(pin);put('users',u);if(cur&&cur.id===u.id)cur=u;logA(id?'صارف ترمیم':'نیا صارف',u.name);closeModal();route()}});
+window.addEventListener('hashchange',route);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+(async()=>{try{idb=await openDB();await loadAll()}catch(e){$('#app').innerHTML='<div class="auth">⚠️ اس براؤزر میں ڈیٹا بیس نہیں کھل سکا۔ (پرائیویٹ موڈ بند کر کے دوبارہ کوشش کریں۔)</div>';return}
+ const sid=sessionStorage.getItem('rs_u');if(sid&&D.users[sid])startApp(D.users[sid]);else authScreen()})();
+</script>
+</body>
+</html>
