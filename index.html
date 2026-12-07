@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1f6f54">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
 <title>راغیر شجرہ</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -485,6 +489,7 @@ document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.form;i
   const adm=f.elements.admin.checked;if(old&&old.admin&&!adm&&Object.values(D.users).filter(u=>u.admin).length<2)return toast('کم از کم ایک منتظم ضروری ہے','bad');
   const u={...(old||{id:uid()}),name:f.elements.name.value.trim(),admin:adm,perms:$$('input[name=perm]:checked',f).map(x=>x.value),familyIds:[...f.elements.fam.selectedOptions].map(o=>o.value)};if(pin)u.pin=await hash(pin);put('users',u);if(cur&&cur.id===u.id)cur=u;logA(id?'صارف ترمیم':'نیا صارف',u.name);closeModal();route()}});
 window.addEventListener('hashchange',route);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{try{idb=await openDB();await loadAll()}catch(e){$('#app').innerHTML='<div class="auth">⚠️ اس براؤزر میں ڈیٹا بیس نہیں کھل سکا۔ (پرائیویٹ موڈ بند کر کے دوبارہ کوشش کریں۔)</div>';return}
  const sid=sessionStorage.getItem('rs_u');if(sid&&D.users[sid])startApp(D.users[sid]);else authScreen()})();
 </script>
