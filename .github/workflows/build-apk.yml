@@ -21,7 +21,7 @@ jobs:
       - name: Signing key (one time)
         run: |
           if [ ! -f release.keystore ]; then
-            keytool -genkeypair -keystore release.keystore -alias ragheer -keyalg RSA -keysize 2048 -validity 36500 -storepass ragheershajra -keypass ragheershajra -dname "CN=Ragheer Shajra"
+            keytool -genkeypair -keystore release.keystore -alias ragheer -keyalg RSA -keysize 2048 -validity 36500 -storepass ragheershajra -keypass ragheershajra -dname "CN=Rahgeer Shajra"
             git config user.name "github-actions"
             git config user.email "actions@github.com"
             git add release.keystore
@@ -34,8 +34,8 @@ jobs:
           cp index.html manifest.json sw.js icon-192.png icon-512.png app/www/
           cd app
           echo '{"name":"ragheer-shajra","version":"1.0.0","private":true}' > package.json
-          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
-          echo '{"appId":"pk.ragheer.shajra","appName":"راغیر شجرہ","webDir":"www","server":{"url":"https://nasreensaifullah68-jpg.github.io/ragheer-shajra/","androidScheme":"https"}}' > capacitor.config.json
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor/browser@6
+          echo '{"appId":"pk.ragheer.shajra","appName":"راہگیر شجرہ","webDir":"www","server":{"url":"https://nasreensaifullah68-jpg.github.io/ragheer-shajra/","androidScheme":"https"}}' > capacitor.config.json
           npx cap add android
           npx cap sync android
           R=android/app/src/main/res
@@ -57,4 +57,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete apk -y --cleanup-tag || true
-          gh release create apk ragheer-shajra.apk --title "Ragheer Shajra APK" --notes "Download ragheer-shajra.apk and install"
+          gh release create apk ragheer-shajra.apk --title "Rahgeer Shajra APK" --notes "Download ragheer-shajra.apk and install"
