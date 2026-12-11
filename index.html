@@ -154,7 +154,7 @@ const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const norm=s=>String(s||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[يىئ]/g,'ی').replace(/ك/g,'ک').replace(/[هۃة]/g,'ہ').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).trim().replace(/\s+/g,' ').toLowerCase();
 const fmtDate=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString('ur-PK-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})};
 const fmtTS=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('ur-PK-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})};
-const APP_VER='2.7';
+const APP_VER='2.8';
 const MONTHS=['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
 const PERMS={add:'نیا فرد شامل کرنا',edit:'پروفائل میں ترمیم',photos:'تصاویر شامل/تبدیل کرنا',manage:'خاندان، قوم، علاقہ، گھر، شعبہ کا انتظام',delete:'ریکارڈ اور تصاویر حذف کرنا',private:'نجی فون نمبر اور مکمل پتے دیکھنا'};
 const PTYPES=['ملک','صوبہ','ڈویژن','ضلع','تحصیل','شہر / قصبہ','بستی','موضع','گاؤں','محلہ','گلی','تاریخی مقام'];
@@ -243,6 +243,9 @@ const elink=(st,id)=>D[st][id]?`<a class="chip t" href="#/e/${st}/${esc(id)}">${
 const ph=(t,act='')=>`<div class="ph"><h2>${t}</h2>${act}</div>`;
 /* CSV اور فائل */
 const NATIVE=()=>!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+const APK_URL='https://github.com/nasreensaifullah68-jpg/ragheer-shajra/releases/download/apk/ragheer-shajra.apk';
+function openExt(u){try{const B=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser;if(NATIVE()&&B&&B.open)return B.open({url:u});}catch(e){}const w=window.open(u,'_blank');if(!w)location.href=u}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[target=_blank]');if(a&&/^https?:/i.test(a.href)&&NATIVE()){e.preventDefault();openExt(a.href)}},true);
 function download(name,content,type){const b=new Blob([content],{type});
  if(NATIVE()){const r=new FileReader();r.onload=async()=>{try{const f=await Capacitor.Plugins.Filesystem.writeFile({path:'rs-'+Date.now()+'-'+name.replace(/[^\w.\-]+/g,'_'),data:String(r.result).split(',')[1],directory:'CACHE'});await Capacitor.Plugins.Share.share({title:name,url:f.uri,dialogTitle:'فائل محفوظ کریں / بھیجیں'})}catch(e){toast('⚠️ فائل محفوظ نہیں ہو سکی','bad')}};r.readAsDataURL(b);return}
 const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
@@ -757,7 +760,10 @@ function authScreen(){const first=!Object.keys(D.users).length;$('#app').innerHT
 /* ===== اپڈیٹ اور حفاظتی نقل ===== */
 async function takeSnapshot(){try{const data={};['persons','qaums','families','branches','places','houses','fields','insts','events'].forEach(s=>data[s]=Object.values(D[s]));wr('snapshot',o=>o.put({id:'last',ts:nowISO(),data}))}catch(e){}}
 async function autoSnap(){try{if(!active().length)return;const s=await rq(os('snapshot').get('last'));if(!s||Date.now()-new Date(s.ts)>864e5)takeSnapshot()}catch(e){}}
-function showUpdate(v){if($('#updbar'))return;document.body.insertAdjacentHTML('afterbegin',`<div id="updbar" class="noprint"><span>🔔 <b>نیا اپڈیٹ آ گیا ہے</b> (ورژن ${esc(v)})۔ آپ کا سارا ڈیٹا محفوظ رہے گا۔</span><button class="btn sm pri" data-act="doupd">اب اپڈیٹ کریں</button><button class="btn sm" data-act="updlater">بعد میں</button></div>`);try{if(window.Notification&&Notification.permission==='granted')new Notification('راہگیر شجرہ',{body:'نیا اپڈیٹ آ گیا ہے'})}catch(e){}}
+function showUpdate(v){if($('#updbar')||$('#updfull'))return;let seen='';try{seen=sessionStorage.getItem('rs_updseen')}catch(e){}
+ if(seen!==v){document.body.insertAdjacentHTML('beforeend',`<div id="updfull" class="noprint" data-v="${esc(v)}" style="position:fixed;inset:0;z-index:9999;background:#0b3a1dee;display:flex;align-items:center;justify-content:center;padding:18px"><div class="card" style="max-width:420px;width:100%;text-align:center"><div style="font-size:3rem">🔔</div><h2 style="margin:6px 0">نیا ورژن ${esc(v)} آ گیا ہے</h2><p class="mu" style="line-height:1.9">آپ کا سارا ڈیٹا محفوظ رہے گا۔ اپڈیٹ سے پہلے خود بخود حفاظتی نقل بن جاتی ہے۔</p><div class="acts" style="flex-direction:column"><button class="btn pri" style="padding:12px;font-size:1.1rem" data-act="doupd">✅ اپڈیٹ کریں اور آگے بڑھیں</button><button class="btn" data-act="updapk">📥 نیا APK براؤزر سے ڈاؤنلوڈ کریں</button><button class="btn sm" data-act="updlater">بعد میں</button></div><p class="mu" style="font-size:.8rem">APK صرف تب ضروری ہے جب ایپ کا آئیکن یا اندرونی حصہ بدلا ہو؛ عام اپڈیٹ اوپر والے بٹن سے ہو جاتا ہے۔</p></div></div>`)}
+ else document.body.insertAdjacentHTML('afterbegin',`<div id="updbar" class="noprint"><span>🔔 <b>نیا اپڈیٹ آ گیا ہے</b> (ورژن ${esc(v)})۔ آپ کا سارا ڈیٹا محفوظ رہے گا۔</span><button class="btn sm pri" data-act="doupd">اب اپڈیٹ کریں</button><button class="btn sm" data-act="updlater">بعد میں</button></div>`);
+ try{if(window.Notification&&Notification.permission==='granted')new Notification('راہگیر شجرہ',{body:'نیا ورژن '+v+' دستیاب ہے'})}catch(e){}}
 async function checkUpdate(){try{if(!/^https?:/.test(location.protocol)||!navigator.onLine)return;const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(new RegExp('APP_VER'+"='([0-9.]+)'"));if(m&&m[1]!==APP_VER)showUpdate(m[1]);
  caches.keys().then(ks=>ks.forEach(k=>caches.open(k).then(c=>c.keys().then(rs=>rs.filter(x=>x.url.includes('?v=')).forEach(x=>c.delete(x))))))}catch(e){}}
 async function applyUpdate(){await takeSnapshot();try{const r=await navigator.serviceWorker.getRegistration();r&&await r.update();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()}
@@ -815,7 +821,7 @@ const A={
  tfull:()=>{TV.full=!TV.full;route()},
  print:()=>NATIVE()?toast('PDF کے لیے شجرہ کو Chrome براؤزر میں کھول کر 🖨 دبائیں','bad'):window.print(),
  upd:async()=>{toast('اپڈیٹ جانچ رہا ہوں… (ڈیٹا محفوظ ہے)');await checkUpdate();if(!$('#updbar'))toast('✔ آپ کے پاس تازہ ورژن '+APP_VER+' ہے')},
- doupd:()=>applyUpdate(),updlater:()=>{const b=$('#updbar');b&&b.remove()},snaprestore:()=>restoreSnap(),
+ doupd:()=>applyUpdate(),updlater:()=>{const b=$('#updbar'),f=$('#updfull');b&&b.remove();if(f){f.remove();try{sessionStorage.setItem('rs_updseen',f.dataset.v)}catch(e){}checkUpdate()}},updapk:()=>openExt(APK_URL),snaprestore:()=>restoreSnap(),
  tg:b=>b.closest('li').classList.toggle('col'),
  tv:b=>{TV[b.dataset.k]=b.dataset.v;route()},
  zoom:b=>{const d=+b.dataset.d;TV.zoom=d===0?1:Math.min(2.5,Math.max(.25,TV.zoom+d));const z=$('#tz');if(z)z.style.zoom=TV.zoom},
