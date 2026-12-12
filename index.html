@@ -154,7 +154,7 @@ const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const norm=s=>String(s||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[يىئ]/g,'ی').replace(/ك/g,'ک').replace(/[هۃة]/g,'ہ').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).trim().replace(/\s+/g,' ').toLowerCase();
 const fmtDate=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString('ur-PK-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})};
 const fmtTS=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('ur-PK-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})};
-const APP_VER='3.0';
+const APP_VER='3.1';
 const MONTHS=['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
 const PERMS={add:'نیا فرد شامل کرنا',edit:'پروفائل میں ترمیم',photos:'تصاویر شامل/تبدیل کرنا',manage:'خاندان، قوم، علاقہ، گھر، شعبہ کا انتظام',delete:'ریکارڈ اور تصاویر حذف کرنا',private:'نجی فون نمبر اور مکمل پتے دیکھنا'};
 const PTYPES=['ملک','صوبہ','ڈویژن','ضلع','تحصیل','شہر / قصبہ','بستی','موضع','گاؤں','محلہ','گلی','تاریخی مقام'];
@@ -730,7 +730,7 @@ async function sbApply(w){const k=w.store+'|'+w.id;if(!safeId(w.id))return 0;
  if(DIRTY[k]&&lu>=wu)return 0;if(!DIRTY[k]&&loc&&lu===wu&&!w.deleted)return 0;
  if(w.deleted){if(loc){delete D[w.store][w.id];ver++;wr(w.store,o=>o.delete(w.id))}delete DIRTY[k];return 1}
  const rec={...w.data,_u:new Date(wu).toISOString()};D[w.store][w.id]=rec;ver++;wr(w.store,o=>o.put(rec));delete DIRTY[k];return 1}
-async function sbPull(){let n=0;for(;;){const r=await fetch(SB.url+'/rest/v1/records?select=*&order=server_ts.asc&limit=200'+(SB.last?'&server_ts=gt.'+encodeURIComponent(SB.last):''),{headers:await sbH()});if(!r.ok)throw new Error('ڈیٹا لانا ناکام ('+r.status+') — SQL چلائی گئی؟');const rows=await r.json();SYNCING=true;try{for(const w of rows){n+=await sbApply(w);SB.last=w.server_ts}}finally{SYNCING=false}sbSave();dSave();if(rows.length<200)break}return n}
+async function sbPull(){let n=0;for(;;){const r=await fetch(SB.url+'/rest/v1/records?select=*&order=server_ts.asc&limit=200'+(SB.last?'&server_ts=gt.'+encodeURIComponent(SB.last):''),{headers:await sbH()});if(!r.ok){let t='';try{t=(await r.text()).slice(0,160)}catch(_){}throw new Error('ڈیٹا لانا ناکام ('+r.status+') '+t)}const rows=await r.json();SYNCING=true;try{for(const w of rows){n+=await sbApply(w);SB.last=w.server_ts}}finally{SYNCING=false}sbSave();dSave();if(rows.length<200)break}return n}
 async function sbPush(){const ks=Object.keys(DIRTY);if(!ks.length)return 0;let n=0,rows=[],sz=0;
  const flush=async()=>{if(!rows.length)return;const res=await fetch(SB.url+'/rest/v1/records?on_conflict=store,id',{method:'POST',headers:await sbH({Prefer:'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify(rows)});if(!res.ok)throw new Error('ڈیٹا بھیجنا ناکام ('+res.status+') '+(await res.text()).slice(0,100));rows.forEach(r=>delete DIRTY[r.store+'|'+r.id]);n+=rows.length;rows=[];sz=0;dSave()};
  for(const k of ks){const i=k.indexOf('|'),st=k.slice(0,i),id=k.slice(i+1);let row=null;
